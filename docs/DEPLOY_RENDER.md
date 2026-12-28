@@ -1,4 +1,6 @@
-# Deploy LeadOrbit on Render (dual service)
+# Deploy AdiLead on Render (dual service)
+
+> The Render service names below stay as they are. Changing `name` in `render.yaml` can create a second service. See [`REBRAND_ADILEAD.md`](./REBRAND_ADILEAD.md).
 
 ## Services
 
@@ -28,9 +30,9 @@ Render free apps sleep; the first request after idle can fail until the DB pool 
 
 ### Why “no change” or Docker COPY failures after the monorepo push
 
-- Render deploys from **GitHub**, not Cursor Origin. Monorepo files must exist on `github.com/.../LeadOrbit` `main`.
+- Render deploys from **GitHub**, not Cursor Origin. Monorepo files must exist on `github.com/AdiLead/adilead-app` `main`.
 - Preferred Dockerfiles (`/` or `backend/Dockerfile`) run **Maven** and need `backend/.mvn/settings.xml`.
-- The old prebuilt path (`COPY deploy/leadorbit.jar`) is only in `backend/Dockerfile.prebuilt` and must not be the active Render Dockerfile.
+- The old prebuilt path (`COPY deploy/adilead.jar`) is only in `backend/Dockerfile.prebuilt` and must not be the active Render Dockerfile.
 
 ## Environment variables
 

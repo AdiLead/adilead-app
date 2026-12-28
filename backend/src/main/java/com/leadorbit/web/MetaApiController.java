@@ -94,7 +94,7 @@ public class MetaApiController {
     item.put("demoModeAvailable", metaGate.allowDemoConnect());
     item.put(
         "billingNotice",
-        "Your advertising campaigns run through your own Meta Ad Account. Meta bills your account directly. LeadOrbit does not collect your advertising spend.");
+        "Your advertising campaigns run through your own Meta Ad Account. Meta bills your account directly. AdiLead does not collect your advertising spend.");
     item.put("platformAppReady", metaGate.isLiveMetaReady());
     item.put("optional", true);
     if (pub.tokenUnreadable()) {
@@ -248,7 +248,7 @@ public class MetaApiController {
     if (MetaDemoSupport.isDemoToken(token)) {
       Map<String, Object> demo = new HashMap<>();
       demo.put("demoMode", true);
-      demo.put("businesses", List.of(Map.of("id", "biz_demo_1", "name", "LeadOrbit Demo Business")));
+      demo.put("businesses", List.of(Map.of("id", "biz_demo_1", "name", "AdiLead Demo Business")));
       if (adAccountId != null || pageId != null) {
         demo.put("pixels", adAccountId == null ? List.of() : MetaDemoSupport.pixels());
         demo.put("leadForms", pageId == null ? List.of() : MetaDemoSupport.leadForms());
@@ -256,7 +256,7 @@ public class MetaApiController {
             "instagramAccounts",
             pageId == null
                 ? List.of()
-                : List.of(Map.of("id", "ig_demo_1", "name", "leadorbit_demo")));
+                : List.of(Map.of("id", "ig_demo_1", "name", "adilead_demo")));
         demo.put("pixelError", null);
         demo.put("leadFormError", null);
         return demo;
@@ -504,7 +504,7 @@ public class MetaApiController {
             String.valueOf(leadgenSub.get("status"))));
     out.put(
         "billingNotice",
-        "Your advertising campaigns run through your own Meta Ad Account. Meta bills your account directly. LeadOrbit does not collect your advertising spend.");
+        "Your advertising campaigns run through your own Meta Ad Account. Meta bills your account directly. AdiLead does not collect your advertising spend.");
     return out;
   }
 

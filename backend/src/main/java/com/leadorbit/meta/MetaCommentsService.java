@@ -18,7 +18,7 @@ import org.springframework.stereotype.Service;
 
 /**
  * Comment inbox: comments people leave on the org's ads on Facebook, so dealers answer "price?"
- * and "location?" from LeadOrbit instead of opening Facebook.
+ * and "location?" from AdiLead instead of opening Facebook.
  *
  * <p>Reading uses the Page token (pages_read_engagement). Replying needs pages_manage_engagement;
  * without it the reply fails with {@link NeedsPermission} and the UI offers "copy and reply on
@@ -90,7 +90,7 @@ public class MetaCommentsService {
       out.put("items", List.of());
       out.put(
           "warning",
-          "LeadOrbit can't read your Facebook Page yet. Open Integrations → Meta and reconnect, then"
+          "AdiLead can't read your Facebook Page yet. Open Integrations → Meta and reconnect, then"
               + " pick your Page.");
       return out;
     }
@@ -183,7 +183,7 @@ public class MetaCommentsService {
       String raw = e.getMessage() == null ? "" : e.getMessage().toLowerCase(Locale.ROOT);
       if (isPermissionError(raw)) {
         throw new NeedsPermission(
-            "LeadOrbit isn't allowed to reply on your Page yet. Copy the reply and post it on"
+            "AdiLead isn't allowed to reply on your Page yet. Copy the reply and post it on"
                 + " Facebook for now.");
       }
       throw new IllegalStateException("Facebook didn't accept the reply: " + e.getMessage(), e);

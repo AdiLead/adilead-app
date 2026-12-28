@@ -234,7 +234,7 @@ export default function TeamPage() {
           </button>
         </div>
         <p className="text-xs text-ink-mute lg:col-span-3">
-          Enter one or more emails separated by commas, spaces or new lines. Existing LeadOrbit users accept with their current account; new users create an account with the invited email.
+          Enter one or more emails separated by commas, spaces or new lines. Existing AdiLead users accept with their current account; new users create an account with the invited email.
         </p>
         <div className="lg:col-span-3">
           <Link className="btn-ghost" href={`/app/${orgId}/settings/teams`}>

@@ -1,6 +1,6 @@
 # Supabase RLS and database security
 
-LeadOrbit identity is a Supabase Auth session in production, mapped to `lo_users.id`. Organization authorization still uses LeadOrbit membership and permission checks, not `auth.uid()`. The Java API is the authorization path for application traffic. The database still protects direct table access.
+AdiLead identity is a Supabase Auth session in production, mapped to `lo_users.id`. Organization authorization still uses AdiLead membership and permission checks, not `auth.uid()`. The Java API is the authorization path for application traffic. The database still protects direct table access.
 
 ## Existing posture
 

@@ -8,7 +8,7 @@
 | Meta token encryption at rest | Implemented; require `TOKEN_ENCRYPTION_KEY` in prod |
 | OAuth CSRF / expiry / one-time consume | Implemented + automated tests |
 | Server-side asset authorization | Implemented for ad account/page/pixel/form/IG |
-| Customer-owned Ad Account launches | Implemented (no global LeadOrbit act_*) |
+| Customer-owned Ad Account launches | Implemented (no global AdiLead act_*) |
 | Demo mode isolation | Local only; blocked on supabase/prod profiles |
 | Resend / Razorpay / Stripe | Integrated; need live credentials |
 | Full E2E sandbox Meta journey | **Not executed in this environment** |

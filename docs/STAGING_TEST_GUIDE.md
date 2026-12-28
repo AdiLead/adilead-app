@@ -1,4 +1,4 @@
-# LeadOrbit — Main / Render Test Guide
+# AdiLead — Main / Render Test Guide
 
 **Updated:** 7 Dec 2026, 1:15 AM Asia/Calcutta  
 
@@ -8,7 +8,7 @@
 | GitHub `main` tip | `fa9f17f0f11567163414a346d68b8f88544dc2b1` |
 | Squash merge (#12) | `84bfc54a5ea0a653c21a8ea1961ac0286e64b586` |
 | Property hotfix | `e1e4a2a2c052a000e99f143f47334957d50b50b7` |
-| PR | https://github.com/rohitmehra86/LeadOrbit/pull/12 (**merged**) |
+| PR | https://github.com/AdiLead/adilead-app/pull/12 (**merged**) |
 | Origin `main` tip | `16de7626827d931500b8b2cee19cc4bd4abe050e` |
 
 Use **`main`** only for QA — not feature branches.
@@ -54,7 +54,7 @@ Not claimed without live credentials: Maps tiles, BYOK generation, Storage uploa
 7. Meta Connect → select Page → save. Confirm UI shows **Leadgen subscription** (Subscribing → Subscribed, or Failed / Reauthorization required).  
 8. If Failed: **Retry Subscription**. If Reauthorization required: reconnect Meta with `pages_manage_metadata` / `leads_retrieval`, then retry.  
 9. Confirm **Lead integration ready = Yes** only when Subscribed (do not treat Connected alone as lead-ready).  
-10. Live verify in Graph API Explorer / curl: `GET /{page-id}/subscribed_apps` shows LeadOrbit app + `leadgen` (do not claim success from UI alone).  
+10. Live verify in Graph API Explorer / curl: `GET /{page-id}/subscribed_apps` shows AdiLead app + `leadgen` (do not claim success from UI alone).  
 11. Meta campaign create stays **PAUSED** until explicit Activate.  
 12. Instant Form / webhook lead → CRM + notification; duplicate delivery must not duplicate CRM rows.  
 13. Reports / analytics → Unavailable Meta metrics until insights.  

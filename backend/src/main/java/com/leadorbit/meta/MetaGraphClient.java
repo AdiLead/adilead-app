@@ -198,7 +198,7 @@ public class MetaGraphClient {
     return new PageSubscriptionResult(ok, ok, ok ? "subscribed" : "unexpected response", null);
   }
 
-  /** GET /{page-id}/subscribed_apps — verify LeadOrbit app has leadgen. */
+  /** GET /{page-id}/subscribed_apps — verify AdiLead app has leadgen. */
   public PageSubscriptionResult verifyPageLeadgenSubscription(
       String pageId, String pageAccessToken, String appId) throws Exception {
     JsonNode root =
@@ -241,7 +241,7 @@ public class MetaGraphClient {
       }
     }
     return new PageSubscriptionResult(
-        false, false, "LeadOrbit app is not subscribed to leadgen on this Page", null);
+        false, false, "AdiLead app is not subscribed to leadgen on this Page", null);
   }
 
   /** Granted scopes from debug_token (empty if unavailable). */
@@ -457,7 +457,7 @@ public class MetaGraphClient {
 
   /**
    * Uploads an ad video by URL: Meta downloads {@code fileUrl} itself (a short-lived signed
-   * Storage link), so the video never passes through LeadOrbit memory. Returns the video id.
+   * Storage link), so the video never passes through AdiLead memory. Returns the video id.
    */
   public String uploadAdVideoFromUrl(String actId, String accessToken, String fileUrl, String name)
       throws Exception {

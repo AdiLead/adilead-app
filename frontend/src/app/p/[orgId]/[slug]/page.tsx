@@ -94,7 +94,7 @@ export default function PublicLandingPage() {
       <div className="relative mx-auto flex min-h-screen max-w-xl items-center px-4 py-16">
         <div className="panel w-full animate-rise p-8">
           <p className="font-display text-sm font-bold tracking-tight">
-            Lead<span className="text-signal">Orbit</span>
+            Adi<span className="text-signal">Lead</span>
           </p>
           <h1 className="mt-4 font-display text-3xl font-bold tracking-tight">
             {page?.headline || page?.title || "Property enquiry"}

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Data deletion — LeadOrbit",
+  title: "Data deletion — AdiLead",
   description:
-    "How to delete Meta / Facebook connected data from LeadOrbit, and how automated Meta deletion callbacks work.",
+    "How to delete Meta / Facebook connected data from AdiLead, and how automated Meta deletion callbacks work.",
 };
 
 export default function DataDeletionPage() {
@@ -12,16 +12,16 @@ export default function DataDeletionPage() {
     <main className="min-h-screen bg-orbit px-4 py-12">
       <article className="panel mx-auto max-w-2xl animate-rise p-8 leading-relaxed">
         <p className="font-display text-2xl font-bold">
-          Lead<span className="text-signal">Orbit</span>
+          Adi<span className="text-signal">Lead</span>
         </p>
         <h1 className="mt-4 font-display text-3xl font-bold tracking-tight">Data deletion</h1>
         <p className="mt-2 text-sm text-ink-mute">
           Use this page as the Meta App “Data deletion instructions URL”.
         </p>
 
-        <h2 className="mt-8 font-display text-xl font-semibold">Delete Meta-linked data in LeadOrbit</h2>
+        <h2 className="mt-8 font-display text-xl font-semibold">Delete Meta-linked data in AdiLead</h2>
         <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm">
-          <li>Sign in to LeadOrbit.</li>
+          <li>Sign in to AdiLead.</li>
           <li>
             Open <strong>Integrations → Meta</strong>.
           </li>
@@ -32,13 +32,14 @@ export default function DataDeletionPage() {
         </ol>
         <p className="mt-3 text-sm">
           That removes encrypted Meta access tokens and linked Business / Ad Account / Page / Pixel /
-          Instant Form IDs for your organization. Your LeadOrbit login can remain unless you delete
+          Instant Form IDs for your organization. Your AdiLead login can remain unless you delete
           the account separately.
         </p>
 
         <h2 className="mt-8 font-display text-xl font-semibold">Delete via Facebook</h2>
         <p className="mt-2 text-sm">
-          On Facebook → Settings → Apps and websites, remove LeadOrbit. Meta then POSTs a signed
+          On Facebook → Settings → Apps and websites, remove AdiLead (it may still be
+          listed under its former name, LeadOrbit). Meta then POSTs a signed
           deletion request to our callback. We disconnect Meta data for that Facebook user and return
           a confirmation code with a status URL.
         </p>
@@ -70,7 +71,7 @@ export default function DataDeletionPage() {
             Terms of Service
           </Link>
           <Link href="/" className="font-semibold text-signal-dim">
-            ← Back to LeadOrbit
+            ← Back to AdiLead
           </Link>
         </p>
       </article>

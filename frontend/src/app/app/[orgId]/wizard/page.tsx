@@ -1316,8 +1316,8 @@ function WizardEditor({
           brief.leadDestination === "whatsapp"
             ? "WhatsApp chat with the number linked to your Facebook Page"
             : brief.leadDestination === "instant_form"
-              ? "Instant form on Facebook and Instagram (leads appear in LeadOrbit)"
-              : "Your lead form page (leads appear in LeadOrbit)",
+              ? "Instant form on Facebook and Instagram (leads appear in AdiLead)"
+              : "Your lead form page (leads appear in AdiLead)",
         step: 4,
       },
     ];
@@ -2268,8 +2268,8 @@ function WizardEditor({
                     {brief.leadDestination === "whatsapp"
                       ? "Use the number linked to your Facebook Page."
                       : brief.leadDestination === "instant_form"
-                        ? "After someone sends the form, its thank-you screen shows a “Chat on WhatsApp” button for this number. The lead is saved in LeadOrbit either way."
-                        : "After someone fills in the lead form, they see a “Chat with us on WhatsApp” button for this number. The lead is saved in LeadOrbit either way."}
+                        ? "After someone sends the form, its thank-you screen shows a “Chat on WhatsApp” button for this number. The lead is saved in AdiLead either way."
+                        : "After someone fills in the lead form, they see a “Chat with us on WhatsApp” button for this number. The lead is saved in AdiLead either way."}
                   </p>
                 )}
               </div>

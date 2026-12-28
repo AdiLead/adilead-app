@@ -1,4 +1,4 @@
-# LeadOrbit Frontend
+# AdiLead Frontend
 
 Next.js 16 App Router + TypeScript + Tailwind.
 

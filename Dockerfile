@@ -20,7 +20,7 @@ RUN bash -euo pipefail -c '\
     sleep $((i * 20)); \
   done; \
   test "$ok" -eq 1; \
-  test -f target/leadorbit-0.1.0-SNAPSHOT.jar'
+  test -f target/adilead-0.1.0-SNAPSHOT.jar'
 
 FROM node:22-bookworm-slim AS frontend-build
 WORKDIR /frontend
@@ -51,7 +51,7 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/* \
   && useradd -r -u 10001 appuser
 
-COPY --from=backend-build /app/target/leadorbit-0.1.0-SNAPSHOT.jar /app/app.jar
+COPY --from=backend-build /app/target/adilead-0.1.0-SNAPSHOT.jar /app/app.jar
 COPY --from=frontend-build /frontend/.next/standalone /app/frontend
 COPY --from=frontend-build /frontend/.next/static /app/frontend/.next/static
 COPY --from=frontend-build /frontend/public /app/frontend/public

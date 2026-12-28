@@ -10,7 +10,7 @@ import { ErrorBanner, LoadingBlock, PageHeader } from "@/components/ui";
 type Named = { id: string; name: string };
 
 const BILLING_NOTICE =
-  "Your advertising campaigns run through your own Meta Ad Account. Meta bills your account directly. LeadOrbit does not collect your advertising spend.";
+  "Your advertising campaigns run through your own Meta Ad Account. Meta bills your account directly. AdiLead does not collect your advertising spend.";
 
 function leadgenLabel(status: string | null | undefined, connected: boolean): string {
   if (!connected) return "Not connected";
@@ -199,7 +199,7 @@ function MetaPageInner() {
         const msg = e instanceof ApiError ? e.message : "Failed to load Meta assets";
         if (e instanceof ApiError && e.status === 401) {
           setError(
-            "Sign in to LeadOrbit to finish connecting Meta, then reopen this pick link or reconnect Meta.",
+            "Sign in to AdiLead to finish connecting Meta, then reopen this pick link or reconnect Meta.",
           );
           return;
         }
@@ -305,7 +305,7 @@ function MetaPageInner() {
       const returnTo = encodeURIComponent(
         `/app/${orgId}/meta?step=pick&nonce=${encodeURIComponent(nonce)}`,
       );
-      setError("Sign in to LeadOrbit to save this Meta connection.");
+      setError("Sign in to AdiLead to save this Meta connection.");
       setBusy(false);
       router.push(`/login?next=${returnTo}`);
       return;
@@ -446,7 +446,7 @@ function MetaPageInner() {
     <div>
       <PageHeader
         title="Meta Ads integration"
-        subtitle="Connect your own Meta Business Portfolio and Ad Account. LeadOrbit never asks for Meta App credentials."
+        subtitle="Connect your own Meta Business Portfolio and Ad Account. AdiLead never asks for Meta App credentials."
       />
       <p className="mb-4 rounded-xl border border-ink/10 bg-white/60 px-4 py-3 text-sm text-ink-mute">
         {billingNotice}
@@ -457,14 +457,14 @@ function MetaPageInner() {
         <form onSubmit={complete} className="panel mt-2 grid gap-4 p-6 md:grid-cols-2">
           <h2 className="font-display text-xl font-semibold md:col-span-2">Select your Meta assets</h2>
           <p className="md:col-span-2 text-sm text-ink-mute">
-            These are assets from your Facebook login — not LeadOrbit&apos;s ad account. Review, then
+            These are assets from your Facebook login — not AdiLead&apos;s ad account. Review, then
             save. Saving a Page also stores its access token securely and subscribes the Page to
             Instant Form leadgen.
           </p>
           {!authLoading && !authToken ? (
             <p className="md:col-span-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-              You are not signed in to LeadOrbit. Asset lists can still load from your Meta OAuth
-              session, but saving requires a LeadOrbit login.{" "}
+              You are not signed in to AdiLead. Asset lists can still load from your Meta OAuth
+              session, but saving requires an AdiLead login.{" "}
               <a
                 className="font-semibold text-signal-dim underline"
                 href={`/login?next=${encodeURIComponent(`/app/${orgId}/meta?step=pick&nonce=${nonce}`)}`}
@@ -682,7 +682,7 @@ function MetaPageInner() {
           ) : null}
           {demoMode ? (
             <p className="mb-4 rounded-xl border border-amber-500/30 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-              Isolated demo mode (local/dev). Production requires LeadOrbit platform Meta App
+              Isolated demo mode (local/dev). Production requires AdiLead platform Meta App
               credentials on the server — customers never enter App ID/Secret.
             </p>
           ) : (

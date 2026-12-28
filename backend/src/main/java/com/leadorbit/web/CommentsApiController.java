@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Comment inbox: read and answer comments on the org's Facebook ads from LeadOrbit. */
+/** Comment inbox: read and answer comments on the org's Facebook ads from AdiLead. */
 @RestController
 public class CommentsApiController {
 

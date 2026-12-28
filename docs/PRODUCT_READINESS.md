@@ -1,4 +1,4 @@
-# LeadOrbit product readiness
+# AdiLead product readiness
 
 **Updated:** 7 Dec 2026, 12:07 AM Asia/Calcutta  
 **Render test URL:** `https://leadorbit-tsaf.onrender.com`  

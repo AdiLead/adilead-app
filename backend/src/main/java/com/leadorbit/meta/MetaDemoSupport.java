@@ -22,26 +22,26 @@ public final class MetaDemoSupport {
 
   public static List<MetaGraphClient.NamedId> adAccounts() {
     return List.of(
-        new MetaGraphClient.NamedId(AD_ACCOUNT_ID, "LeadOrbit Demo Ad Account"),
-        new MetaGraphClient.NamedId("act_100000000000002", "LeadOrbit Demo Ad Account 2"));
+        new MetaGraphClient.NamedId(AD_ACCOUNT_ID, "AdiLead Demo Ad Account"),
+        new MetaGraphClient.NamedId("act_100000000000002", "AdiLead Demo Ad Account 2"));
   }
 
   public static List<MetaGraphClient.PageOption> pages() {
     return List.of(
-        new MetaGraphClient.PageOption(PAGE_ID, "LeadOrbit Demo Page", DEMO_TOKEN),
-        new MetaGraphClient.PageOption("100000000000002", "LeadOrbit Demo Page 2", DEMO_TOKEN));
+        new MetaGraphClient.PageOption(PAGE_ID, "AdiLead Demo Page", DEMO_TOKEN),
+        new MetaGraphClient.PageOption("100000000000002", "AdiLead Demo Page 2", DEMO_TOKEN));
   }
 
   public static List<MetaGraphClient.NamedId> pixels() {
     return List.of(
-        new MetaGraphClient.NamedId(PIXEL_ID, "LeadOrbit Demo Pixel"),
-        new MetaGraphClient.NamedId("200000000000002", "LeadOrbit Demo Pixel 2"));
+        new MetaGraphClient.NamedId(PIXEL_ID, "AdiLead Demo Pixel"),
+        new MetaGraphClient.NamedId("200000000000002", "AdiLead Demo Pixel 2"));
   }
 
   public static List<MetaGraphClient.NamedId> leadForms() {
     return List.of(
-        new MetaGraphClient.NamedId(LEAD_FORM_ID, "LeadOrbit Demo Instant Form"),
-        new MetaGraphClient.NamedId("300000000000002", "LeadOrbit Demo Instant Form 2"));
+        new MetaGraphClient.NamedId(LEAD_FORM_ID, "AdiLead Demo Instant Form"),
+        new MetaGraphClient.NamedId("300000000000002", "AdiLead Demo Instant Form 2"));
   }
 
   public static Map<String, Object> sampleInsightRow() {

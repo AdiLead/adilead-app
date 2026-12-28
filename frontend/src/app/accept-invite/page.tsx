@@ -63,7 +63,7 @@ function AcceptForm() {
             throw new ApiError(
               409,
               "Account exists or signup failed",
-              "This email may already have a LeadOrbit account. Sign in with that account to accept the invitation.",
+              "This email may already have an AdiLead account. Sign in with that account to accept the invitation.",
             );
           }
           accessToken = signUp.data.session?.access_token;

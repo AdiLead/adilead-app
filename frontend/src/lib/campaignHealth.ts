@@ -46,7 +46,7 @@ export type PerfAccount = {
 };
 
 export type Performance = {
-  /** When these numbers were read from Meta (LeadOrbit saves them for up to 15 minutes). */
+  /** When these numbers were read from Meta (AdiLead saves them for up to 15 minutes). */
   cachedAt?: string;
   fromCache?: boolean;
   /** Meta couldn't be reached, so older saved numbers are shown. */
@@ -54,7 +54,7 @@ export type Performance = {
   demo: boolean;
   live: boolean;
   currency: string;
-  /** Leads saved in LeadOrbit for this campaign. */
+  /** Leads saved in AdiLead for this campaign. */
   leads: number;
   /** What happened to the leads afterwards (CRM stages). */
   funnel?: import("./leadFunnel").LeadFunnel;
@@ -73,7 +73,7 @@ export type Performance = {
 export type PlatformStats = PerfStats & { platform: string };
 export type DesignStats = PerfStats & { adId: string; name: string; status: string; imageUrl: string };
 
-/** Leads (the larger of LeadOrbit's count and Meta's) plus WhatsApp chats started. */
+/** Leads (the larger of AdiLead's count and Meta's) plus WhatsApp chats started. */
 export function results(leadsInApp: number, s: PerfStats | null | undefined): number {
   if (!s) return leadsInApp;
   return Math.max(leadsInApp, s.metaLeads) + s.chats;

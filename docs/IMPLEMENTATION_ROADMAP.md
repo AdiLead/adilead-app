@@ -1,4 +1,4 @@
-# LeadOrbit Implementation Roadmap
+# AdiLead Implementation Roadmap
 
 Aligned to the master prompt phases. **Ship order = dependency order.**
 
@@ -19,7 +19,7 @@ Aligned to the master prompt phases. **Ship order = dependency order.**
 - [ ] Full OpenRouter/Anthropic/Gemini generation adapters for all modalities
 - [ ] Full capability registry sync from providers
 - [ ] Usage dashboard UI + hard limits
-- [ ] Managed LeadOrbit AI (blocked on billing entitlements)
+- [ ] Managed AdiLead AI (blocked on billing entitlements)
 
 ## Phase 3 — Campaign Wizard + maps (in progress)
 - [x] Six-step shell: Property → Objective → Audience → Budget → Creatives → Review

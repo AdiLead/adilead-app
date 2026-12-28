@@ -23,10 +23,10 @@ export function AuthLayout({
             className="inline-flex items-center justify-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-electric/40 rounded-lg"
           >
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-electric text-sm font-bold tracking-tight text-white shadow-[0_6px_16px_rgba(8,120,249,0.28)]">
-              LO
+              AL
             </span>
             <span className="text-[22px] font-bold tracking-tight text-graphite">
-              Lead<span className="text-electric">Orbit</span>
+              Adi<span className="text-electric">Lead</span>
             </span>
           </Link>
 
@@ -48,7 +48,7 @@ export function AuthLayout({
       </div>
 
       <footer className="mt-10 flex items-center justify-center gap-4 text-xs text-slate-mute">
-        <span>© {new Date().getFullYear()} LeadOrbit</span>
+        <span>© {new Date().getFullYear()} AdiLead</span>
         <span aria-hidden>·</span>
         <Link href="/privacy" className="transition hover:text-graphite">
           Privacy

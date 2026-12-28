@@ -62,7 +62,7 @@ public class HeyGenClient {
     file.put("url", imageUrl);
     Map<String, Object> body = new LinkedHashMap<>();
     body.put("type", "photo");
-    body.put("name", name == null || name.isBlank() ? "LeadOrbit Creator" : name);
+    body.put("name", name == null || name.isBlank() ? "AdiLead Creator" : name);
     body.put("file", file);
     JsonNode root = postJson(baseUrl + "/v3/avatars", body);
     String id = extractAvatarId(root);

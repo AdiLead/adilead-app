@@ -8,7 +8,7 @@ export type CampaignSummary = {
   phase: CampaignPhase;
   /** Campaign name on Meta, when it was renamed in Ads Manager. */
   name?: string;
-  /** True when read from Meta just now; false means LeadOrbit's saved copy. */
+  /** True when read from Meta just now; false means AdiLead's saved copy. */
   live: boolean;
   leads: number;
   /** What happened to the leads afterwards (CRM stages). */
@@ -67,7 +67,7 @@ export type CampaignOverview = {
   /** The connected Meta ad account (for "Open in Ads Manager"). */
   adAccountId?: string | null;
   warning?: string;
-  /** Campaigns found deleted in Ads Manager and removed from LeadOrbit just now. */
+  /** Campaigns found deleted in Ads Manager and removed from AdiLead just now. */
   removed?: number;
   /** When these numbers were read from Meta (saved for up to 15 minutes). */
   cachedAt?: string;

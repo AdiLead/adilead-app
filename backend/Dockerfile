@@ -19,7 +19,7 @@ RUN bash -euo pipefail -c '\
     sleep $((i * 20)); \
   done; \
   test "$ok" -eq 1; \
-  test -f target/leadorbit-0.1.0-SNAPSHOT.jar'
+  test -f target/adilead-0.1.0-SNAPSHOT.jar'
 
 FROM eclipse-temurin:21-jre-jammy
 WORKDIR /app
@@ -27,7 +27,7 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends ffmpeg \
   && rm -rf /var/lib/apt/lists/* \
   && useradd -r -u 10001 appuser
-COPY --from=build /app/target/leadorbit-0.1.0-SNAPSHOT.jar /app/app.jar
+COPY --from=build /app/target/adilead-0.1.0-SNAPSHOT.jar /app/app.jar
 USER appuser
 ENV PORT=8080
 ENV SPRING_PROFILES_ACTIVE=supabase

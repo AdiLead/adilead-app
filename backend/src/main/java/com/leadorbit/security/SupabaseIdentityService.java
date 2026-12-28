@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 /**
- * Maps a verified Supabase Auth user onto the existing LeadOrbit user row.
+ * Maps a verified Supabase Auth user onto the existing AdiLead user row.
  * Organization membership stays keyed by lo_users.id.
  */
 @Service
@@ -100,7 +100,7 @@ public class SupabaseIdentityService {
   }
 
   /**
-   * Creates the Supabase Auth user for an existing LeadOrbit account when the current
+   * Creates the Supabase Auth user for an existing AdiLead account when the current
    * password matches. Organization membership is not changed.
    */
   public void prepareExistingLogin(String email, String password) {

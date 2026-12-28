@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments :: head('Campaigns — LeadOrbit')}"></head>
+<head th:replace="~{fragments :: head('Campaigns — AdiLead')}"></head>
 <body>
   <header th:replace="~{fragments :: nav(${orgId}, 'campaigns')}"></header>
   <main>
     <div class="section-head">
       <div>
         <h1>Campaigns</h1>
-        <p class="lede">PAUSED Meta launches created from LeadOrbit. Turn them on in Ads Manager when ready.</p>
+        <p class="lede">PAUSED Meta launches created from AdiLead. Turn them on in Ads Manager when ready.</p>
       </div>
       <a class="btn" th:href="@{|/app/orgs/${orgId}/marketing|}">New launch</a>
     </div>

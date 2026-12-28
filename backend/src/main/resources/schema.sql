@@ -619,7 +619,7 @@ CREATE TABLE IF NOT EXISTS lo_org_brand (
 );
 
 -- Saved Meta results (campaign list overview, one campaign's performance) so pages load from
--- LeadOrbit instead of waiting for Facebook. Refreshed in the background; cleared on edits.
+-- AdiLead instead of waiting for Facebook. Refreshed in the background; cleared on edits.
 CREATE TABLE IF NOT EXISTS lo_meta_cache (
   org_id VARCHAR(64) NOT NULL,
   cache_key VARCHAR(128) NOT NULL,

@@ -32,7 +32,7 @@ public class EmailService {
   public EmailService(
       ObjectMapper mapper,
       @Value("${leadorbit.email.resend-api-key:}") String resendKey,
-      @Value("${leadorbit.email.from:LeadOrbit <onboarding@resend.dev>}") String fromAddress,
+      @Value("${leadorbit.email.from:AdiLead <onboarding@resend.dev>}") String fromAddress,
       @Value("${leadorbit.frontend-url:http://127.0.0.1:34127}") String frontendUrl) {
     this.mapper = mapper;
     this.resendKey = resendKey == null ? "" : resendKey.trim();
@@ -91,8 +91,8 @@ public class EmailService {
   public SendResult sendVerifyEmail(String to, String verifyUrl) {
     return send(
         to,
-        "Verify your LeadOrbit email",
-        "<p>Welcome to LeadOrbit.</p><p><a href=\""
+        "Verify your AdiLead email",
+        "<p>Welcome to AdiLead.</p><p><a href=\""
             + verifyUrl
             + "\">Verify your email</a></p><p>If you did not create an account, ignore this message.</p>",
         "Verify your email: " + verifyUrl);
@@ -101,7 +101,7 @@ public class EmailService {
   public SendResult sendPasswordReset(String to, String resetUrl) {
     return send(
         to,
-        "Reset your LeadOrbit password",
+        "Reset your AdiLead password",
         "<p>We received a password reset request.</p><p><a href=\""
             + resetUrl
             + "\">Reset password</a></p><p>This link expires in one hour.</p>",
@@ -113,7 +113,7 @@ public class EmailService {
     String safeRole = escapeHtml(role);
     return send(
         to,
-        "You're invited to " + orgName + " on LeadOrbit",
+        "You're invited to " + orgName + " on AdiLead",
         "<p>You have been invited to join <strong>"
             + safeOrg
             + "</strong> as <strong>"

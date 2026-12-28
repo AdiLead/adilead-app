@@ -198,7 +198,7 @@ public class AiProviderApiController {
     }
     if ("openrouter".equals(provider)) {
       b.header("HTTP-Referer", "https://leadorbit.app");
-      b.header("X-Title", "LeadOrbit");
+      b.header("X-Title", "AdiLead");
     }
     HttpResponse<String> resp = client.send(b.build(), HttpResponse.BodyHandlers.ofString());
     return resp.statusCode() >= 200 && resp.statusCode() < 300;

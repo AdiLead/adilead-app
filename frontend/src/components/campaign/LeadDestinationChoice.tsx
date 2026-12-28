@@ -25,14 +25,14 @@ const OPTIONS: { id: LeadDestination; title: string; body: string; Icon: typeof 
   {
     id: "instant_form",
     title: "Instant form",
-    body: "A form opens inside Facebook or Instagram with name and phone filled in. Leads appear in LeadOrbit.",
+    body: "A form opens inside Facebook or Instagram with name and phone filled in. Leads appear in AdiLead.",
     Icon: Smartphone,
     badge: "Most leads",
   },
   {
     id: "website",
     title: "Lead form page",
-    body: "People open your page and fill in their name and phone. Leads appear in LeadOrbit.",
+    body: "People open your page and fill in their name and phone. Leads appear in AdiLead.",
     Icon: FileText,
   },
   {
@@ -115,7 +115,7 @@ export function LeadDestinationChoice({
             <p className="mt-0.5">
               Link a <strong>WhatsApp Business</strong> number to your Facebook Page: Page settings → Linked
               accounts → WhatsApp. Meta rejects personal WhatsApp numbers. The ad opens a chat with that number. These chats stay on WhatsApp and don&apos;t
-              appear in LeadOrbit&apos;s lead list.
+              appear in AdiLead&apos;s lead list.
             </p>
           </div>
           <div>

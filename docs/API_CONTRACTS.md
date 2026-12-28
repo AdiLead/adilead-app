@@ -1,8 +1,8 @@
-# LeadOrbit API contracts (v1)
+# AdiLead API contracts (v1)
 
 Base URL: backend host (local `http://127.0.0.1:43127`, Render `https://leadorbit-tsaf.onrender.com`).
 
-Auth: `Authorization: Bearer <token>` when `API_AUTH_REQUIRED=true`. Production uses a Supabase access token. Local development can still use a LeadOrbit JWT.
+Auth: `Authorization: Bearer <token>` when `API_AUTH_REQUIRED=true`. Production uses a Supabase access token. Local development can still use an AdiLead JWT.
 
 ## Auth
 

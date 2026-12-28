@@ -138,7 +138,7 @@ public class PaymentProviders {
             + "&line_items[0][price_data][currency]="
             + enc(currency == null || currency.isBlank() ? "inr" : currency.toLowerCase())
             + "&line_items[0][price_data][product_data][name]="
-            + enc("LeadOrbit " + planCode)
+            + enc("AdiLead " + planCode)
             + "&line_items[0][price_data][unit_amount]="
             + amountPaise
             + "&line_items[0][quantity]=1"

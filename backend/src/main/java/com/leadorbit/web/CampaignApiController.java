@@ -86,8 +86,8 @@ public class CampaignApiController {
   }
 
   /**
-   * Deletes the campaign on Meta and in LeadOrbit. Leads already received are kept. If it was
-   * already deleted in Ads Manager, LeadOrbit just removes it here.
+   * Deletes the campaign on Meta and in AdiLead. Leads already received are kept. If it was
+   * already deleted in Ads Manager, AdiLead just removes it here.
    */
   @DeleteMapping("/api/v1/orgs/{orgId}/campaigns/{metaCampaignId}")
   public Map<String, Object> delete(@PathVariable String orgId, @PathVariable String metaCampaignId)

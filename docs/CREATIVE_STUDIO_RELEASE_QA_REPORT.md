@@ -1,7 +1,7 @@
 # Creative Studio — Release QA Report
 
 **Date:** 15 Dec 2026 (Asia/Calcutta)  
-**PR:** https://github.com/rohitmehra86/LeadOrbit/pull/13  
+**PR:** https://github.com/AdiLead/adilead-app/pull/13  
 **Last updated:** Final pre-merge verification (includes OpenAI image `response_format` fix)
 
 ---

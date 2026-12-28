@@ -351,12 +351,12 @@ public class MetaLaunchService {
           "Demo only — no live Meta ads. Customer production uses their own Ad Account (Meta bills them).");
       result.put(
           "billingNotice",
-          "Your advertising campaigns run through your own Meta Ad Account. Meta bills your account directly. LeadOrbit does not collect your advertising spend.");
+          "Your advertising campaigns run through your own Meta Ad Account. Meta bills your account directly. AdiLead does not collect your advertising spend.");
       notifyPublished(orgId, name, campaignId, true);
       return result;
     }
 
-    // Always the org's connected customer Ad Account — never a global LeadOrbit act_*.
+    // Always the org's connected customer Ad Account — never a global AdiLead act_*.
     String act = MetaIds.normalizeActId(conn.adAccountId());
     String name = String.valueOf(plan.get("name"));
     String geo = String.valueOf(plan.getOrDefault("geo", "IN"));
@@ -1005,7 +1005,7 @@ public class MetaLaunchService {
   }
 
   /**
-   * Builds Meta targeting JSON. Custom radius locations from the LeadOrbit adapter are included
+   * Builds Meta targeting JSON. Custom radius locations from the AdiLead adapter are included
    * when approved. The saved min/max age is sent when Meta allows a custom age: always when Housing
    * is off, and for Housing campaigns whose audience is outside the United States, Canada, and
    * Europe. A narrowed age also sets {@code user_age_unknown} to false so WhatsApp does not include

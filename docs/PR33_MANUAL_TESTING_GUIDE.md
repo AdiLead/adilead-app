@@ -1,8 +1,8 @@
-# LeadOrbit PR #33 — Live Production Manual Testing Guide
+# AdiLead PR #33 — Live Production Manual Testing Guide
 
 - **Live Production URL**: `https://leadorbit-tsaf.onrender.com`
-- **Pull Request**: [#33 — Auth, Multi-Tenant Orgs, Invitations, RBAC & Teams](https://github.com/rohitmehra86/LeadOrbit/pull/33)
-- **Target Audience**: Post-release manual QA by Rohit / LeadOrbit engineering
+- **Pull Request**: [#33 — Auth, Multi-Tenant Orgs, Invitations, RBAC & Teams](https://github.com/AdiLead/adilead-app/pull/33)
+- **Target Audience**: Post-release manual QA by Rohit / AdiLead engineering
 
 ---
 

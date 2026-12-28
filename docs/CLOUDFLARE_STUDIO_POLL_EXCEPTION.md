@@ -14,7 +14,7 @@ Observed failure mode:
 
 `leadorbit-tsaf.onrender.com` is fronted by **Render’s managed Cloudflare CDN** (`*.onrender.com.cdn.cloudflare.net`). Authenticated same-origin XHR polls every ~2–3s can trip edge bot / rate protections.
 
-Spring `RateLimitFilter` does **not** rate-limit GET job polls (only selected POST/PUT paths). The 429 HTML is from the **edge**, not the LeadOrbit backend.
+Spring `RateLimitFilter` does **not** rate-limit GET job polls (only selected POST/PUT paths). The 429 HTML is from the **edge**, not the AdiLead backend.
 
 ## What we cannot change from this repo
 
@@ -22,7 +22,7 @@ Render’s managed Cloudflare zone for `*.onrender.com` is **not** customer-edit
 
 ## Exact rule (when you control a Cloudflare zone)
 
-Use this when LeadOrbit is served on a **custom domain** you proxy through Cloudflare (Pro+ recommended so **Super Bot Fight Mode** can be skipped; free **Bot Fight Mode** cannot be skipped by custom rules).
+Use this when AdiLead is served on a **custom domain** you proxy through Cloudflare (Pro+ recommended so **Super Bot Fight Mode** can be skipped; free **Bot Fight Mode** cannot be skipped by custom rules).
 
 ### Dashboard steps
 

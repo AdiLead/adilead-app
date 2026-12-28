@@ -149,7 +149,7 @@ public class CreativeStudioApiController {
 
     String system =
         """
-        You write Meta-compliant real estate advertising copy for LeadOrbit.
+        You write Meta-compliant real estate advertising copy for AdiLead.
         Never invent amenities, views, approvals, RERA numbers, prices or facts.
         Only use verified facts provided by the user. Output JSON only.
         """;

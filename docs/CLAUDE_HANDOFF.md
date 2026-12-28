@@ -1,4 +1,4 @@
-# LeadOrbit — Claude AI handoff (prompt + MCP setup)
+# AdiLead — Claude AI handoff (prompt + MCP setup)
 
 Give your friend **two things**:
 1. The **system / project prompt** below (paste into Claude Project instructions, or the first message of a Claude Code / Claude Desktop chat).
@@ -11,16 +11,16 @@ Do **not** paste live secrets into Claude. Share secrets via Render / Supabase /
 ## 1) Copy-paste project prompt for Claude
 
 ```text
-You are helping continue development of LeadOrbit — a multi-tenant real estate marketing + lead capture + CRM SaaS.
+You are helping continue development of AdiLead — a multi-tenant real estate marketing + lead capture + CRM SaaS.
 
 # Product
-LeadOrbit helps builders/agents: Meta ads → property landing pages → Instant Form / web form leads → CRM pipeline.
+AdiLead helps builders/agents: Meta ads → property landing pages → Instant Form / web form leads → CRM pipeline.
 Live staging URL: https://leadorbit-tsaf.onrender.com
 Public landing pages: https://leadorbit-tsaf.onrender.com/p/{orgId}/{slug}
 Example: /p/bcbdbe7a-2b3d-46da-b859-ad27135a8dd5/flat-by-vrs-rajpura-leads
 
 # Repositories (IMPORTANT)
-- Canonical deploy source for Render: GitHub `rohitmehra86/LeadOrbit` branch `main`
+- Canonical deploy source for Render: GitHub `AdiLead/adilead-app` branch `main`
 - Cursor Origin remote may also exist; always sync critical fixes to GitHub `main` or Render will build stale code
 - Prefer working on `main` unless asked for a feature branch
 
@@ -158,7 +158,7 @@ Claude Desktop config file paths:
 - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
 - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
 
-Ask Claude after connect: `Show the latest commits on rohitmehra86/LeadOrbit main`
+Ask Claude after connect: `Show the latest commits on AdiLead/adilead-app main`
 
 ---
 
@@ -290,7 +290,7 @@ For Supabase hosted OAuth, prefer Claude Desktop **Connectors** UI over stuffing
 
 | Access | Why |
 |--------|-----|
-| GitHub repo `rohitmehra86/LeadOrbit` (write) | Code + Render auto-deploy |
+| GitHub repo `AdiLead/adilead-app` (write) | Code + Render auto-deploy |
 | Render workspace with `leadorbit-tsaf` | Env vars, deploys, logs |
 | Supabase project `kqmuxocbmtydkxdvmypy` | DB, migrations, storage |
 | Meta app (Ads / Login / webhooks) | OAuth + Instant Forms |

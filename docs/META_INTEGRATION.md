@@ -2,10 +2,10 @@
 
 ## Architecture
 
-- **LeadOrbit** owns **one** Meta Developer App (`META_ADS_APP_ID` / `META_ADS_APP_SECRET` / `META_ADS_LOGIN_CONFIG_ID`).
+- **AdiLead** owns **one** Meta Developer App (`META_ADS_APP_ID` / `META_ADS_APP_SECRET` / `META_ADS_LOGIN_CONFIG_ID`).
 - **Customers** own their Meta Business Portfolio, Ad Account, Pages, Instagram, Pixel, Instant Forms, and **payment method**.
-- Meta bills the **customer Ad Account** directly. LeadOrbit never collects advertising payment credentials.
-- Customers never create a Meta Developer App or paste App ID/Secret into LeadOrbit.
+- Meta bills the **customer Ad Account** directly. AdiLead never collects advertising payment credentials.
+- Customers never create a Meta Developer App or paste App ID/Secret into AdiLead.
 
 ## Render environment
 
@@ -43,7 +43,7 @@ HTML instructions; Meta’s automated deletion still POSTs `signed_request` to t
 
 Do **not** change the OAuth callback path — customers return to Next `/app/{orgId}/meta?step=pick&nonce=...`.
 
-**Pick-step auth:** After Meta redirects back, the pick page may load before JWT hydrate. Staging runs with `API_AUTH_REQUIRED=true`, so `GET /api/v1/orgs/{orgId}/meta/oauth/assets` is permitAll for that nonce-bound asset list (controller validates the pending nonce). Saving still requires a LeadOrbit JWT (`POST …/oauth/complete`). The UI waits for auth hydrate and retries assets with the Bearer token when present.
+**Pick-step auth:** After Meta redirects back, the pick page may load before JWT hydrate. Staging runs with `API_AUTH_REQUIRED=true`, so `GET /api/v1/orgs/{orgId}/meta/oauth/assets` is permitAll for that nonce-bound asset list (controller validates the pending nonce). Saving still requires an AdiLead JWT (`POST …/oauth/complete`). The UI waits for auth hydrate and retries assets with the Bearer token when present.
 
 **Pick-step save / reconnect:**
 
@@ -66,7 +66,7 @@ Do **not** change the OAuth callback path — customers return to Next `/app/{or
 
 ## Error: “Facebook Login is currently unavailable for this app as we are updating additional details for this app”
 
-**Root cause is Meta App Dashboard configuration — not LeadOrbit OAuth code.**
+**Root cause is Meta App Dashboard configuration — not AdiLead OAuth code.**
 
 Typical causes (in order):
 
@@ -75,7 +75,7 @@ Typical causes (in order):
 3. App switched to **Live** without Advanced Access / Business Verification.
 4. Privacy Policy / app details recently saved and Meta still propagating (retry after they show as saved).
 
-LeadOrbit’s OAuth callback (`/api/v1/meta/oauth/callback`) is unchanged. Fix the Meta app checklist above, then retry Connect Meta with a Facebook user that is **not** on the app team to confirm Advanced Access.
+AdiLead’s OAuth callback (`/api/v1/meta/oauth/callback`) is unchanged. Fix the Meta app checklist above, then retry Connect Meta with a Facebook user that is **not** on the app team to confirm Advanced Access.
 
 ## Permissions (`MetaOAuthService.REQUIRED_PERMISSIONS`)
 
@@ -93,10 +93,10 @@ Do not assume listing permissions in code grants them.
 
 ## Customer journey (any signed-in org member)
 
-1. Register / sign in to LeadOrbit (creates your organization; Meta is optional until publish).
+1. Register / sign in to AdiLead (creates your organization; Meta is optional until publish).
 2. Open **Integrations → Meta**.
 3. Click **Connect Meta Account** → log in with **your** Facebook / Meta Business credentials.
-4. Authorize LeadOrbit’s platform app (one Meta Developer App for the product; customers never paste App ID/Secret).
+4. Authorize AdiLead’s platform app (one Meta Developer App for the product; customers never paste App ID/Secret).
 5. Select Business (optional filter), Ad Account, Page, Instagram, Pixel, Instant Form.
 6. Save (server validates asset ownership). Switching accounts requires explicit replace confirmation.
 7. Campaign Wizard → **Approve and create (paused)** publishes to **your** Ad Account. Meta bills you directly.

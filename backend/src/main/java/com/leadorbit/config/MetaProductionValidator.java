@@ -95,7 +95,7 @@ public class MetaProductionValidator implements ApplicationRunner {
                   env.getProperty("leadorbit.meta.fail-on-invalid-production-config", "false"));
       if (hardFail) {
         throw new IllegalStateException(
-            "LeadOrbit Meta production configuration invalid: " + detail);
+            "AdiLead Meta production configuration invalid: " + detail);
       }
       return;
     }

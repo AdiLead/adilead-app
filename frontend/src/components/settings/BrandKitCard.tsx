@@ -141,7 +141,7 @@ export function BrandKitCard({ orgId, token, canEdit }: { orgId: string; token: 
             <span>
               Show the phone number on ads
               <span className="block text-xs text-ink-mute">
-                Untick to have every buyer come through your lead form or WhatsApp, so LeadOrbit tracks them all.
+                Untick to have every buyer come through your lead form or WhatsApp, so AdiLead tracks them all.
               </span>
             </span>
           </label>

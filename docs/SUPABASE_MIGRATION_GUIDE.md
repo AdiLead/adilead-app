@@ -12,7 +12,7 @@ It adds `lo_lead_shares` and updates `lo_can_access_lead` so a lead is visible w
 
 `database/supabase/migrations/20261224180000_lo_auth_user_link.sql`
 
-It adds nullable `lo_users.auth_user_id` so an existing LeadOrbit user can be linked to Supabase Auth without changing `lo_org_members`.
+It adds nullable `lo_users.auth_user_id` so an existing AdiLead user can be linked to Supabase Auth without changing `lo_org_members`.
 
 `database/supabase/migrations/20261226120000_lo_auth_gaps.sql`
 

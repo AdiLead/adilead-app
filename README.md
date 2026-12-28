@@ -1,4 +1,6 @@
-# LeadOrbit
+# AdiLead
+
+Formerly LeadOrbit. Some internal names still say `leadorbit` or `lo_` on purpose: see [`docs/REBRAND_ADILEAD.md`](./docs/REBRAND_ADILEAD.md) before renaming any of them.
 
 Multi-tenant AI real-estate marketing SaaS: **properties → AI creatives → Maps audiences → Meta ads (PAUSED by default) → leads → CRM → analytics → billing**.
 
@@ -11,6 +13,13 @@ Multi-tenant AI real-estate marketing SaaS: **properties → AI creatives → Ma
 | Deploy | Render backend + Vercel/frontend config |
 
 ## Quick start
+
+You need Java 21, Maven 3.8+ and Node.js 22.
+
+```bash
+git clone https://github.com/AdiLead/adilead-app.git
+cd adilead-app
+```
 
 ### Backend (H2 local)
 
@@ -50,10 +59,11 @@ Critical: `JWT_SECRET`, `TOKEN_ENCRYPTION_KEY`, `API_AUTH_REQUIRED=true` (produc
 - [`docs/META_INTEGRATION.md`](./docs/META_INTEGRATION.md) — customer-owned Meta setup
 - [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — architecture
 - [`docs/GAPS.md`](./docs/GAPS.md) — residual gaps
+- [`docs/REBRAND_ADILEAD.md`](./docs/REBRAND_ADILEAD.md) — names kept from LeadOrbit, and how to migrate each
 
 ## Test / build
 
 ```bash
 cd backend && mvn test && mvn -DskipTests package
-cd frontend && npm run lint && npm run typecheck && npm run build
+cd frontend && npm run lint && npm run typecheck && npm test && npm run build
 ```

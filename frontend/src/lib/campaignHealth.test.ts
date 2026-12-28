@@ -61,7 +61,7 @@ function perf(p: Partial<Performance> = {}): Performance {
 const ids = (p: Performance, active = true) => healthTips(p, active, NOW).map((t) => t.id);
 
 describe("numbers", () => {
-  it("counts results without double-counting Meta and LeadOrbit leads", () => {
+  it("counts results without double-counting Meta and AdiLead leads", () => {
     expect(results(5, stats({ metaLeads: 4, chats: 3 }))).toBe(8);
     expect(results(2, stats({ metaLeads: 6 }))).toBe(6);
     expect(results(3, null)).toBe(3);

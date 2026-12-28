@@ -19,7 +19,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 /**
- * Meta results served from LeadOrbit's database. Campaign pages read the saved copy when it is
+ * Meta results served from AdiLead's database. Campaign pages read the saved copy when it is
  * younger than {@link #fresh}; otherwise (or on Refresh) they read Meta and save the answer. A
  * background job refreshes saved copies, so most page views never wait for Facebook. Edits,
  * pause and delete clear the copy, so a status change shows at once. Lead counts always come
@@ -92,7 +92,7 @@ public class MetaResultsCache {
     return out;
   }
 
-  /** Clears saved results after LeadOrbit changed the campaign on Meta. */
+  /** Clears saved results after AdiLead changed the campaign on Meta. */
   public void invalidate(String orgId, String metaCampaignId) {
     store.remove(orgId, OVERVIEW, perfKey(metaCampaignId == null ? "" : metaCampaignId.trim()));
   }
@@ -199,7 +199,7 @@ public class MetaResultsCache {
         .orElse(false);
   }
 
-  /** A saved list is only reused while it covers exactly the campaigns LeadOrbit has now. */
+  /** A saved list is only reused while it covers exactly the campaigns AdiLead has now. */
   private boolean sameCampaigns(String orgId, Map<String, Object> cachedCopy) {
     Set<String> now = new LinkedHashSet<>();
     for (LeadStore.LaunchPlan p : leads.listLaunchPlans(orgId)) {

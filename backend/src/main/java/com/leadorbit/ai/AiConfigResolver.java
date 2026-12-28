@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 /**
  * Resolves effective AI credentials: personal BYOK → org BYOK.
  *
- * <p>Platform / LeadOrbit-managed credentials are used only when {@code
+ * <p>Platform / AdiLead-managed credentials are used only when {@code
  * leadorbit.managed-ai.enabled=true} (entitlement). Never silently switch customers to platform
  * inference.
  */

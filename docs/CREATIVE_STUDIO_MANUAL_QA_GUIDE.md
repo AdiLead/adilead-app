@@ -1,7 +1,7 @@
 # Creative Studio — Manual QA Guide
 
 **Release tip (Origin):** `ed8ca8e` (includes `033fb53` + `render.yaml` remediation)  
-**PR:** https://github.com/rohitmehra86/LeadOrbit/pull/13  
+**PR:** https://github.com/AdiLead/adilead-app/pull/13  
 **Production host (after merge/deploy):** https://leadorbit-tsaf.onrender.com  
 
 Use this checklist on a build that actually contains the release (PR merged + Render redeployed, or a staging deploy of the release branch). Do **not** treat the current production image as Studio-ready until GitHub `main` includes this release.
@@ -18,7 +18,7 @@ When a job fails, read the UI message and network response (`/api-proxy/...` or 
 |----------|-----------------|------------|
 | **API key / configuration** | Message contains `GEMINI_API_KEY`, `OPENAI_API_KEY`, `HEYGEN_API_KEY`, `not configured`, HTTP **503** on webhook, Storage “not configured” | Fix Render env; do not retry paid calls until fixed |
 | **Provider error** | Upstream 4xx/5xx from OpenAI/Gemini/HeyGen, “rate limit”, “content policy”, model unavailable | Check provider dashboard; wait/retry once |
-| **Backend error** | HTTP 500 from LeadOrbit API, stack in server logs, validation 400 from our controllers | Capture request URL + status + sanitized body |
+| **Backend error** | HTTP 500 from AdiLead API, stack in server logs, validation 400 from our controllers | Capture request URL + status + sanitized body |
 | **Storage error** | Upload failed, signed URL mint failed, “prefer signed URLs”, HTTP from Supabase Storage | Confirm `SUPABASE_SERVICE_ROLE_KEY` + private bucket |
 | **Frontend error** | Browser console exception, blank UI, failed client parse, wrong org route | Capture console + screenshot; hard refresh |
 

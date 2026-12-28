@@ -176,11 +176,11 @@ export function AppShell({
           <div className={clsx("flex h-14 items-center border-b border-white/10", isCollapsed ? "justify-center px-2" : "justify-between px-4")}>
             <Link href={`/app/${orgId}/dashboard`} className="flex items-center gap-2.5">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-electric text-sm font-bold">
-                LO
+                AL
               </span>
               {!isCollapsed ? (
                 <span className="text-[15px] font-semibold tracking-tight">
-                  Lead<span className="text-electric">Orbit</span>
+                  Adi<span className="text-electric">Lead</span>
                 </span>
               ) : null}
             </Link>
@@ -319,13 +319,13 @@ export function AppShell({
             <Link
               href={`/app/${orgId}/dashboard`}
               className="flex shrink-0 items-center gap-2 md:hidden"
-              aria-label="LeadOrbit dashboard"
+              aria-label="AdiLead dashboard"
             >
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-electric text-xs font-bold text-white">
-                LO
+                AL
               </span>
               <span className="hidden text-[15px] font-semibold tracking-tight min-[400px]:inline">
-                Lead<span className="text-electric">Orbit</span>
+                Adi<span className="text-electric">Lead</span>
               </span>
             </Link>
 

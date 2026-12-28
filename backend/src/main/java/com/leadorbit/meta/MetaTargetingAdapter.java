@@ -9,10 +9,10 @@ import java.util.Map;
 import org.springframework.stereotype.Component;
 
 /**
- * Converts LeadOrbit audience GeoJSON into Meta Marketing API custom_locations.
+ * Converts AdiLead audience GeoJSON into Meta Marketing API custom_locations.
  *
  * <p>Circles map to coordinate+radius targeting. Polygons are <strong>not</strong> sent to Meta —
- * they are preserved in LeadOrbit and returned with a conversion proposal requiring approval.
+ * they are preserved in AdiLead and returned with a conversion proposal requiring approval.
  */
 @Component
 public class MetaTargetingAdapter {
