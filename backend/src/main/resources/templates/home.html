@@ -5,7 +5,7 @@
   <header th:replace="~{fragments :: nav(${orgId}, 'home')}"></header>
   <main>
     <section class="hero">
-      <p class="hero-brand">AdiLead</p>
+      <p class="hero-brand"><img src="/images/adilead-logo.svg" th:src="@{/images/adilead-logo.svg}" alt="AdiLead" width="420" height="104"/></p>
       <p class="hero-copy">Connect Meta, publish landing pages, and create PAUSED website-lead campaigns your team can review in Ads Manager.</p>
       <div class="cta-row">
         <a class="btn" th:href="@{|/app/orgs/${orgId}/settings/meta-connect|}">Connect Meta</a>

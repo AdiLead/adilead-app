@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Logo } from "@/components/brand/Logo";
 
 export const metadata: Metadata = {
   title: "Data deletion — AdiLead",
@@ -11,9 +12,7 @@ export default function DataDeletionPage() {
   return (
     <main className="min-h-screen bg-orbit px-4 py-12">
       <article className="panel mx-auto max-w-2xl animate-rise p-8 leading-relaxed">
-        <p className="font-display text-2xl font-bold">
-          Adi<span className="text-signal">Lead</span>
-        </p>
+        <Logo height={36} />
         <h1 className="mt-4 font-display text-3xl font-bold tracking-tight">Data deletion</h1>
         <p className="mt-2 text-sm text-ink-mute">
           Use this page as the Meta App “Data deletion instructions URL”.

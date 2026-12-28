@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { api, ApiError } from "@/lib/api";
 import { ErrorBanner, LoadingBlock } from "@/components/ui";
+import { Logo } from "@/components/brand/Logo";
 import { leadChatText, waChatUrl } from "@/lib/whatsapp";
 
 type LandingPage = {
@@ -93,9 +94,7 @@ export default function PublicLandingPage() {
       <div className="pointer-events-none absolute inset-0 bg-hero opacity-90" />
       <div className="relative mx-auto flex min-h-screen max-w-xl items-center px-4 py-16">
         <div className="panel w-full animate-rise p-8">
-          <p className="font-display text-sm font-bold tracking-tight">
-            Adi<span className="text-signal">Lead</span>
-          </p>
+          <Logo height={26} />
           <h1 className="mt-4 font-display text-3xl font-bold tracking-tight">
             {page?.headline || page?.title || "Property enquiry"}
           </h1>

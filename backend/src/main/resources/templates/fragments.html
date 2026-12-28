@@ -9,7 +9,7 @@
   </th:block>
 
   <header class="top" th:fragment="nav(orgId, active)">
-    <a class="brand" th:href="@{/}">AdiLead</a>
+    <a class="brand" th:href="@{/}"><img src="/images/adilead-logo.svg" th:src="@{/images/adilead-logo.svg}" alt="AdiLead" width="129" height="32"/></a>
     <nav>
       <a th:href="@{|/app/orgs/${orgId}/settings/meta-connect|}" th:classappend="${active == 'meta'} ? ' is-active'">Connect</a>
       <a th:href="@{|/app/orgs/${orgId}/marketing|}" th:classappend="${active == 'marketing'} ? ' is-active'">Launch</a>

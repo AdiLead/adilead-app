@@ -2,6 +2,7 @@
 
 import { Suspense, useMemo } from "react";
 import { AppShell } from "@/components/AppShell";
+import { Logo } from "@/components/brand/Logo";
 import { RequireAuth } from "@/components/RequireAuth";
 import { useAuth } from "@/lib/auth";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -48,9 +49,7 @@ function OrgLayoutInner({ children }: { children: React.ReactNode }) {
     return (
       <div className="min-h-screen bg-orbit">
         <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <p className="text-lg font-semibold tracking-tight">
-            Adi<span className="text-electric">Lead</span>
-          </p>
+          <Logo height={32} />
           <p className="text-sm text-slate-mute">Finish Meta connection</p>
         </header>
         <main className="mx-auto max-w-6xl px-6 pb-16">{children}</main>
