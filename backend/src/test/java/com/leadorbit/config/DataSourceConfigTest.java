@@ -19,6 +19,9 @@ class DataSourceConfigTest {
     assertTrue(n.jdbcUrl().startsWith("jdbc:postgresql://aws-0-eu-central-1.pooler.supabase.com:6543/postgres"));
     assertTrue(n.jdbcUrl().contains("sslmode=require"));
     assertTrue(n.jdbcUrl().contains("prepareThreshold=0"));
+    assertTrue(n.jdbcUrl().contains("connectTimeout=10"));
+    assertTrue(n.jdbcUrl().contains("socketTimeout=30"));
+    assertTrue(n.jdbcUrl().contains("tcpKeepAlive=true"));
     assertEquals("postgres.stagingref123", n.username());
     assertEquals("secret", n.password());
   }
@@ -31,8 +34,9 @@ class DataSourceConfigTest {
             "postgres.customref456",
             "pw-123");
     assertEquals(
-        "jdbc:postgresql://aws-0-ap-northeast-1.pooler.supabase.com:6543/postgres?sslmode=require&prepareThreshold=0",
+        "jdbc:postgresql://aws-0-ap-northeast-1.pooler.supabase.com:6543/postgres?sslmode=require&prepareThreshold=0&connectTimeout=10&socketTimeout=30&tcpKeepAlive=true",
         n.jdbcUrl());
+    assertEquals(8_000L, DataSourceConfig.CONNECTION_TIMEOUT_MS);
     assertEquals("postgres.customref456", n.username());
     assertEquals("pw-123", n.password());
   }
@@ -144,6 +148,23 @@ class DataSourceConfigTest {
         () ->
             DataSourceConfig.resolveAndValidateProjectRef(
                 "https://stagingref123.supabase.co", "", wrongDb));
+  }
+
+  @Test
+  void keepsExplicitDriverTimeoutsAndStillFailsFastOnMissingConfig() {
+    var n =
+        DataSourceConfig.normalize(
+            "jdbc:postgresql://aws-0-ap-northeast-1.pooler.supabase.com:6543/postgres?sslmode=require&connectTimeout=4",
+            "postgres.customref456",
+            "pw-123");
+    assertTrue(n.jdbcUrl().contains("connectTimeout=4"));
+    assertFalse(n.jdbcUrl().contains("connectTimeout=10"));
+    assertTrue(n.jdbcUrl().contains("socketTimeout=30"));
+    assertTrue(n.jdbcUrl().contains("tcpKeepAlive=true"));
+
+    assertThrows(
+        IllegalStateException.class,
+        () -> DataSourceConfig.normalize("", "postgres.ref123", "secret"));
   }
 
   @Test
