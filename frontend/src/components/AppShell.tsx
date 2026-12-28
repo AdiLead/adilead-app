@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/auth";
+import { Logo } from "@/components/brand/Logo";
 import { api } from "@/lib/api";
 import { can, type AccessPayload } from "@/lib/permissions";
 import clsx from "clsx";
@@ -174,15 +175,8 @@ export function AppShell({
           )}
         >
           <div className={clsx("flex h-14 items-center border-b border-white/10", isCollapsed ? "justify-center px-2" : "justify-between px-4")}>
-            <Link href={`/app/${orgId}/dashboard`} className="flex items-center gap-2.5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-electric text-sm font-bold">
-                AL
-              </span>
-              {!isCollapsed ? (
-                <span className="text-[15px] font-semibold tracking-tight">
-                  Adi<span className="text-electric">Lead</span>
-                </span>
-              ) : null}
+            <Link href={`/app/${orgId}/dashboard`} className="flex items-center">
+              <Logo variant={isCollapsed ? "symbol" : "full"} background="dark" height={isCollapsed ? 28 : 30} />
             </Link>
             <button
               type="button"
@@ -318,15 +312,10 @@ export function AppShell({
             </button>
             <Link
               href={`/app/${orgId}/dashboard`}
-              className="flex shrink-0 items-center gap-2 md:hidden"
+              className="flex shrink-0 items-center md:hidden"
               aria-label="AdiLead dashboard"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-electric text-xs font-bold text-white">
-                AL
-              </span>
-              <span className="hidden text-[15px] font-semibold tracking-tight min-[400px]:inline">
-                Adi<span className="text-electric">Lead</span>
-              </span>
+              <Logo height={28} />
             </Link>
 
             <form onSubmit={onSearchSubmit} className="relative mx-auto hidden w-full min-w-0 max-w-xl md:block">

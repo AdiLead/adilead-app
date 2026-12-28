@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Logo } from "@/components/brand/Logo";
 
 export function AuthLayout({
   title,
@@ -20,14 +21,9 @@ export function AuthLayout({
         <div className="mb-7 text-center">
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-electric/40 rounded-lg"
+            className="inline-flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-electric/40 rounded-lg"
           >
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-electric text-sm font-bold tracking-tight text-white shadow-[0_6px_16px_rgba(8,120,249,0.28)]">
-              AL
-            </span>
-            <span className="text-[22px] font-bold tracking-tight text-graphite">
-              Adi<span className="text-electric">Lead</span>
-            </span>
+            <Logo height={44} />
           </Link>
 
           <h1 className="mt-5 text-2xl font-semibold tracking-tight text-graphite sm:text-[26px]">

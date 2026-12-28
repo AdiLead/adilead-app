@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { RedirectIfAuthenticated } from "@/components/auth/RedirectIfAuthenticated";
+import { Logo } from "@/components/brand/Logo";
 
 const STEPS = [
   "List the property & brand kit",
@@ -16,14 +17,9 @@ export default function MarketingHome() {
   return (
     <RedirectIfAuthenticated>
       <div className="min-h-screen bg-orbit text-ink">
-        <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-electric text-xs font-bold text-white">
-              AL
-            </span>
-            <span className="text-lg font-semibold tracking-tight text-graphite">
-              Adi<span className="text-electric">Lead</span>
-            </span>
+        <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-6 py-5">
+          <Link href="/" className="inline-flex items-center">
+            <Logo height={34} />
           </Link>
           <div className="flex items-center gap-2.5">
             <Link href="/login" className="btn-ghost">
