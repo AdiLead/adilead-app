@@ -61,7 +61,7 @@ leadorbit:
     # Signing secret from POST /v3/webhooks/endpoints (shown once). Required for /api/v1/webhooks/heygen.
     webhook-secret: ${HEYGEN_WEBHOOK_SECRET:}
   managed-ai:
-    # Only enable when LeadOrbit-managed AI entitlements + billing are live.
+    # Only enable when AdiLead-managed AI entitlements + billing are live.
     enabled: ${LEADORBIT_MANAGED_AI_ENABLED:false}
   ai:
     jobs:
@@ -79,7 +79,7 @@ leadorbit:
   token-encryption-key: ${TOKEN_ENCRYPTION_KEY:}
   email:
     resend-api-key: ${RESEND_API_KEY:}
-    from: ${EMAIL_FROM:LeadOrbit <onboarding@resend.dev>}
+    from: ${EMAIL_FROM:AdiLead <onboarding@resend.dev>}
   billing:
     razorpay:
       key-id: ${RAZORPAY_KEY_ID:}

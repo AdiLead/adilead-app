@@ -1,9 +1,9 @@
-# LeadOrbit — Target Architecture
+# AdiLead — Target Architecture
 
 ## Monorepo
 
 ```
-LeadOrbit/
+adilead-app/
   frontend/     Next.js 16 + TypeScript (App Router) — Render Node service
   backend/      Spring Boot 3.4 / Java 21 — Render Docker service
   database/     Supabase SQL migrations
@@ -21,7 +21,7 @@ LeadOrbit/
 ## Auth & tenancy
 
 - Production login uses Supabase Auth. The API maps the access token to `lo_users` through `auth_user_id`
-- Local development can still issue a LeadOrbit JWT (`Authorization: Bearer`)
+- Local development can still issue an AdiLead JWT (`Authorization: Bearer`)
 - `lo_users`, `lo_orgs`, `lo_org_members` plus permission roles
 - Every `/api/v1/orgs/{orgId}/**` mutating/read path checks membership (and role where required)
 - Public: `/api/v1/auth/**`, `/api/v1/public/**`, OAuth callback, health, creative templates catalog

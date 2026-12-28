@@ -62,17 +62,17 @@ public class MetaComplianceController {
         """
         <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>LeadOrbit — Meta deauthorize callback</title>
+        <title>AdiLead — Meta deauthorize callback</title>
         <style>
           body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#0f172a}
           code{color:#0e7490}
         </style>
         </head><body>
         <h1>Meta deauthorize callback</h1>
-        <p>This URL is LeadOrbit’s <strong>Facebook Login deauthorize callback</strong>.</p>
-        <p>When a person removes LeadOrbit from Facebook → Apps and websites, Meta
+        <p>This URL is AdiLead’s <strong>Facebook Login deauthorize callback</strong>.</p>
+        <p>When a person removes AdiLead from Facebook → Apps and websites, Meta
         <strong>POSTs</strong> a <code>signed_request</code> here. We disconnect Meta tokens
-        for that Facebook user across LeadOrbit organizations.</p>
+        for that Facebook user across AdiLead organizations.</p>
         <p>Opening this page in a browser (GET) only shows these instructions — that is expected.</p>
         <p>Callback: <code>%s/api/v1/meta/facebook/deauthorize</code></p>
         <p><a href="%s/data-deletion">Data deletion instructions</a> ·
@@ -123,7 +123,7 @@ public class MetaComplianceController {
         """
         <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>LeadOrbit — Meta data deletion</title>
+        <title>AdiLead — Meta data deletion</title>
         <style>
           body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#0f172a}
           h1{font-size:1.75rem;margin-bottom:.5rem} h2{font-size:1.15rem;margin-top:1.75rem}
@@ -131,15 +131,16 @@ public class MetaComplianceController {
         </style>
         </head><body>
         <h1>Meta / Facebook data deletion</h1>
-        <p>LeadOrbit stores Meta connection tokens and asset IDs only after you connect Meta inside the product.</p>
+        <p>AdiLead stores Meta connection tokens and asset IDs only after you connect Meta inside the product.</p>
         <div class="box">
           <p><strong>How to delete Meta-linked data</strong></p>
           <ol>
-            <li>Sign in to LeadOrbit → <em>Integrations → Meta</em>.</li>
+            <li>Sign in to AdiLead → <em>Integrations → Meta</em>.</li>
             <li>Click <strong>Disconnect</strong> (or Disconnect &amp; reconnect).</li>
             <li>That removes encrypted Meta tokens and linked Ad Account / Page / Pixel IDs for your organization.</li>
           </ol>
-          <p>You can also remove LeadOrbit from Facebook → Settings → Apps and websites. Facebook then calls our
+          <p>You can also remove AdiLead (it may still be listed under its former name, LeadOrbit)
+          from Facebook → Settings → Apps and websites. Facebook then calls our
           automated deletion callback; we disconnect Meta data for that Facebook user and return a confirmation status URL.</p>
         </div>
         <h2>Automated callback (for Meta)</h2>
@@ -170,7 +171,7 @@ public class MetaComplianceController {
         connections.createOrGetDeletionRequest(
             metaUserId,
             removed,
-            "Disconnected Meta tokens/assets for Facebook user; LeadOrbit account login data retained unless separately requested.");
+            "Disconnected Meta tokens/assets for Facebook user; AdiLead account login data retained unless separately requested.");
     users.audit(
         null,
         null,
@@ -211,7 +212,7 @@ public class MetaComplianceController {
     String html =
         """
         <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/>
-        <title>LeadOrbit data deletion status</title>
+        <title>AdiLead data deletion status</title>
         <style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;line-height:1.5}</style>
         </head><body>
         <h1>Data deletion status</h1>

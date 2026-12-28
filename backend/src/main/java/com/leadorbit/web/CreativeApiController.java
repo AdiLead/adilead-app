@@ -163,7 +163,7 @@ public class CreativeApiController {
             .header("Authorization", "Bearer " + apiKey)
             .header("Content-Type", "application/json");
     if ("openrouter".equals(provider)) {
-      builder.header("HTTP-Referer", "https://leadorbit.app").header("X-Title", "LeadOrbit");
+      builder.header("HTTP-Referer", "https://leadorbit.app").header("X-Title", "AdiLead");
     }
     HttpResponse<String> response =
         HttpClient.newHttpClient()

@@ -526,7 +526,7 @@ export default function StudioPage() {
           <p className="font-display text-xl font-semibold">AI configuration required</p>
           <p className="text-sm text-ink-mute">
             Add an organization or personal API key before provider generation. Platform keys are not
-            used unless LeadOrbit-managed AI is explicitly entitled.
+            used unless AdiLead-managed AI is explicitly entitled.
           </p>
           <Link className="btn-signal inline-flex" href={`/app/${orgId}/settings/ai`}>
             Configure AI Providers

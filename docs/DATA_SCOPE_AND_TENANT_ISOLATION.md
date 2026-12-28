@@ -26,7 +26,7 @@ Users can belong to more than one team. Team membership is stored in `lo_team_me
 
 ## Advertising accounts
 
-LeadOrbit currently stores one Meta connection per organization. Members with advertising permissions can use that connected account until account assignments exist in `lo_member_ad_accounts`. After assignments exist, access requires a matching account id. Marketing managers default to `ASSIGNED_ONLY`.
+AdiLead currently stores one Meta connection per organization. Members with advertising permissions can use that connected account until account assignments exist in `lo_member_ad_accounts`. After assignments exist, access requires a matching account id. Marketing managers default to `ASSIGNED_ONLY`.
 
 ## Field-level privacy
 

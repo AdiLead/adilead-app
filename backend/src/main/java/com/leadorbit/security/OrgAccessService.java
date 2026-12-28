@@ -136,7 +136,7 @@ public class OrgAccessService {
 
   /**
    * Like {@link #requireRole} but never accepts the legacy anonymous principal. Meta Connect
-   * must always be bound to a real LeadOrbit user even when {@code API_AUTH_REQUIRED=false}.
+   * must always be bound to a real AdiLead user even when {@code API_AUTH_REQUIRED=false}.
    */
   public String requireAuthenticatedRole(String orgId, String... roles) {
     UserPrincipal user = requireUser();
@@ -169,7 +169,7 @@ public class OrgAccessService {
 
   /**
    * Authenticated org member at or above {@code min}. Rejects the legacy anonymous principal so
-   * Meta Connect / publish always bind to a real LeadOrbit login.
+   * Meta Connect / publish always bind to a real AdiLead login.
    */
   public String requireAuthenticatedMinRole(String orgId, OrgRole min) {
     UserPrincipal user = requireUser();

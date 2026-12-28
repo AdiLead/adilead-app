@@ -70,7 +70,7 @@ export function StudioHome({
       <div className="panel overflow-hidden">
         <div className="border-b border-ink/10 bg-gradient-to-br from-[#0878F9]/10 via-white to-[#101820]/5 px-5 py-6 sm:px-8 sm:py-8">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-signal-dim">
-            LeadOrbit Creative Studio
+            AdiLead Creative Studio
           </p>
           <h2 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">
             Build campaign-ready property creatives

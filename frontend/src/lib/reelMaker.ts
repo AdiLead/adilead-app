@@ -68,11 +68,11 @@ export function reelProblemText(reason: string): string {
       return "Your browser can't open this video format (often iPhone HEVC videos on Windows). Send the video to yourself on WhatsApp and upload that copy, or on iPhone set Settings → Camera → Formats → Most Compatible.";
     case "no_encodable_target_codec":
     case "no_encoder":
-      return "This browser can't make videos. Open LeadOrbit in Chrome or Edge on a computer, or choose Option 2 to upload a finished video.";
+      return "This browser can't make videos. Open AdiLead in Chrome or Edge on a computer, or choose Option 2 to upload a finished video.";
     case "no_video":
       return "This file has no picture, only sound. Upload a video of the project.";
     default:
-      return "We couldn't make the Reel from this video. Try another video, or open LeadOrbit in Chrome or Edge.";
+      return "We couldn't make the Reel from this video. Try another video, or open AdiLead in Chrome or Edge.";
   }
 }
 

@@ -2,7 +2,7 @@
  * Suggested public replies to comments on property ads. Comments are often Hinglish
  * ("price kitna hai?", "location kahan hai?"), so intent is guessed from common words.
  * Replies never state a price publicly: they move the buyer to WhatsApp or a call, where
- * the dealer can follow up (and LeadOrbit can track the lead).
+ * the dealer can follow up (and AdiLead can track the lead).
  */
 
 export type CommentIntent = "price" | "location" | "visit" | "details" | "interested" | "other";

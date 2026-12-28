@@ -8,7 +8,7 @@ import java.util.Set;
 
 /**
  * Meta Instant Form (lead ad) building blocks. The form opens inside Facebook/Instagram with the
- * person's name and phone filled in; submissions reach LeadOrbit through the Page's leadgen
+ * person's name and phone filled in; submissions reach AdiLead through the Page's leadgen
  * webhook (MetaLeadgenIngestService). Form: POST /{page_id}/leadgen_forms with a Page token. Ad set:
  * destination_type ON_AD, optimization_goal LEAD_GENERATION, promoted_object {page_id}. Creative:
  * link https://fb.me/ and call_to_action value {lead_gen_form_id}.

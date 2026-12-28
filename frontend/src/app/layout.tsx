@@ -10,7 +10,8 @@ const sans = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "LeadOrbit — Real Estate Growth Platform",
+  applicationName: "AdiLead",
+  title: "AdiLead — Real Estate Growth Platform",
   description:
     "Enterprise SaaS for real estate marketing, Meta campaigns, AI creatives, and CRM.",
 };

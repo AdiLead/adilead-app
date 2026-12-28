@@ -291,7 +291,7 @@ export function ReelMaker({
 
       {supported === false ? (
         <p role="alert" className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
-          This browser can&apos;t make Reels. Open LeadOrbit in <b>Chrome or Edge</b> on a computer, or choose{" "}
+          This browser can&apos;t make Reels. Open AdiLead in <b>Chrome or Edge</b> on a computer, or choose{" "}
           <b>Option 2</b> to upload a finished video.
         </p>
       ) : null}

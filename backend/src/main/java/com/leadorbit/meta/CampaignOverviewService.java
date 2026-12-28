@@ -295,7 +295,7 @@ public class CampaignOverviewService {
       Map<String, Object> s = items.get(campaignId);
       s.putAll(summarize(ad, now));
       s.put("live", true);
-      // Renamed in Ads Manager: keep LeadOrbit's name the same.
+      // Renamed in Ads Manager: keep AdiLead's name the same.
       String metaName = textOrNull(ad.path("campaign").path("name"));
       if (metaName != null && !metaName.equals(savedNames.get(campaignId))) {
         leads.updateLaunchPlanDetails(orgId, campaignId, metaName, null, null, null, null);
@@ -320,7 +320,7 @@ public class CampaignOverviewService {
       out.put(
           "warning",
           read == 0
-              ? "Couldn't reach Meta right now — showing what LeadOrbit saved. Try Refresh."
+              ? "Couldn't reach Meta right now — showing what AdiLead saved. Try Refresh."
               : "Some campaigns couldn't be read from Meta (deleted in Ads Manager?).");
     }
     return out;

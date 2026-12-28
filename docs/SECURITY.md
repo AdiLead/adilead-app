@@ -20,7 +20,7 @@
 
 ## Meta customer-owned accounts
 
-- LeadOrbit owns the platform Meta App only
+- AdiLead owns the platform Meta App only
 - Customers connect their own Business / Ad Account / Pages; Meta bills the customer Ad Account
 - No customer advertising payment credentials are collected
 - See `docs/META_INTEGRATION.md`

@@ -49,7 +49,7 @@ function OrgLayoutInner({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen bg-orbit">
         <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
           <p className="text-lg font-semibold tracking-tight">
-            Lead<span className="text-electric">Orbit</span>
+            Adi<span className="text-electric">Lead</span>
           </p>
           <p className="text-sm text-slate-mute">Finish Meta connection</p>
         </header>

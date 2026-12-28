@@ -196,7 +196,7 @@ public class OrgApiController {
         organizations
             .find(orgId)
             .map(row -> String.valueOf(row.get("name")))
-            .orElse("LeadOrbit organization");
+            .orElse("AdiLead organization");
     String acceptUrl = email.frontendUrl() + "/accept-invite?token=" + inviteRaw;
     var send = email.sendInvite(emailAddr, orgName, role.name(), acceptUrl);
     Map<String, Object> out = new LinkedHashMap<>();

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments :: head('LeadOrbit — Meta lead engine')}"></head>
+<head th:replace="~{fragments :: head('AdiLead — Meta lead engine')}"></head>
 <body>
   <header th:replace="~{fragments :: nav(${orgId}, 'home')}"></header>
   <main>
     <section class="hero">
-      <p class="hero-brand">LeadOrbit</p>
+      <p class="hero-brand">AdiLead</p>
       <p class="hero-copy">Connect Meta, publish landing pages, and create PAUSED website-lead campaigns your team can review in Ads Manager.</p>
       <div class="cta-row">
         <a class="btn" th:href="@{|/app/orgs/${orgId}/settings/meta-connect|}">Connect Meta</a>

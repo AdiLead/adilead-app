@@ -1,6 +1,6 @@
 /**
  * From ad to deal: what happened to a campaign's leads after they arrived, from CRM stages.
- * Meta only knows the lead; LeadOrbit knows who was called, who visited and who bought.
+ * Meta only knows the lead; AdiLead knows who was called, who visited and who bought.
  */
 export type LeadFunnel = { leads: number; contacted: number; siteVisits: number; deals: number };
 

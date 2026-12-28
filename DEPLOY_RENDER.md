@@ -1,10 +1,12 @@
-# Deploy LeadOrbit on Render (dual service)
+# Deploy AdiLead on Render (dual service)
+
+> The Render service names below stay as they are. Changing `name` in `render.yaml` can create a second service. See [`REBRAND_ADILEAD.md`](./docs/REBRAND_ADILEAD.md).
 
 ## Services
 
 | Service | Root / Docker | Runtime | Notes | Health |
 |---------|---------------|---------|-------|--------|
-| `leadorbit` (existing `leadorbit-tsaf`) | repo-root `Dockerfile` → `backend/deploy/leadorbit.jar` | Docker | Keep this service; do not change Root Directory | `/livez` |
+| `leadorbit` (existing `leadorbit-tsaf`) | repo-root `Dockerfile` → `backend/deploy/adilead.jar` | Docker | Keep this service; do not change Root Directory | `/livez` |
 | `leadorbit-frontend` (optional) | `frontend/` | Node | Next.js cutover UI | `/` |
 
 Blueprint: repo-root [`render.yaml`](../render.yaml).
@@ -24,7 +26,7 @@ Render free apps sleep; the first request after idle can fail until the DB pool 
 
 ### Why “no change” after the monorepo push
 
-The Spring Boot app moved under `backend/`. The live service still builds from the **repo-root** `Dockerfile`. That file must exist (it copies `backend/deploy/leadorbit.jar`). If it is missing, Render keeps the last good deploy and you will not see new commits.
+The Spring Boot app moved under `backend/`. The live service still builds from the **repo-root** `Dockerfile`. That file must exist (it copies `backend/deploy/adilead.jar`). If it is missing, Render keeps the last good deploy and you will not see new commits.
 
 ## Environment variables
 

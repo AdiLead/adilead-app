@@ -874,7 +874,7 @@ public class AuthController {
       String header = request.getHeader(HttpHeaders.AUTHORIZATION);
       if (header == null || !header.startsWith("Bearer ")) {
         throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
-            "Sign in or create a LeadOrbit account with the invited email before accepting");
+            "Sign in or create an AdiLead account with the invited email before accepting");
       }
       supabaseAccessToken = header.substring(7).trim();
       var authUser = supabaseAuth.userFromAccessToken(supabaseAccessToken)
@@ -948,10 +948,10 @@ public class AuthController {
         String inviterEmail = inviter.email();
         Runnable notification = () -> email.send(
             inviterEmail,
-            "Your LeadOrbit invitation was accepted",
+            "Your AdiLead invitation was accepted",
             "<p>" + escapeHtml(invitedEmail) + " accepted your invitation to <strong>"
                 + escapeHtml(orgName) + "</strong>.</p>",
-            invitedEmail + " accepted your LeadOrbit invitation to " + orgName + ".");
+            invitedEmail + " accepted your AdiLead invitation to " + orgName + ".");
         if (TransactionSynchronizationManager.isSynchronizationActive()) {
           TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override

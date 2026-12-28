@@ -11,10 +11,10 @@
     <relativePath/>
   </parent>
 
-  <groupId>com.leadorbit</groupId>
-  <artifactId>leadorbit</artifactId>
+  <groupId>com.adilead</groupId>
+  <artifactId>adilead</artifactId>
   <version>0.1.0-SNAPSHOT</version>
-  <name>LeadOrbit</name>
+  <name>AdiLead</name>
   <description>AI Lead and Revenue Cloud - Java Spring Boot</description>
 
   <properties>

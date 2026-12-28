@@ -10,10 +10,10 @@ export function SessionCheckScreen({ label = "Checking session…" }: { label?: 
       <div className="flex flex-col items-center gap-4">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-electric text-sm font-bold text-white shadow-sm">
-            LO
+            AL
           </span>
           <span className="text-lg font-semibold tracking-tight text-graphite">
-            Lead<span className="text-electric">Orbit</span>
+            Adi<span className="text-electric">Lead</span>
           </span>
         </div>
         <div className="flex items-center gap-2.5 text-sm text-slate-mute">

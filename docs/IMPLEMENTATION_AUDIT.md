@@ -1,12 +1,12 @@
-# LeadOrbit Implementation Audit
+# AdiLead Implementation Audit
 
 **Date:** 6 Dec 2026 (Asia/Calcutta)  
-**Repo:** `rohitmehra86/LeadOrbit`  
+**Repo:** `AdiLead/adilead-app`  
 **Stack:** Next.js 16 App Router + TypeScript + Tailwind · Spring Boot 3.4 / Java 21 · Supabase Postgres · Render Docker
 
 ## Executive verdict
 
-LeadOrbit is a **working multi-tenant SaaS core** (auth, orgs, properties, leads/CRM, Campaign Wizard → PAUSED Meta launch, landing capture, AI copilots with OpenAI/templates, Meta OAuth). It is **not yet** the full AI marketing OS described in the master prompt (6-step wizard, Google Maps multi-region targeting, BYOK multi-provider AI, professional Creative Studio, full analytics).
+AdiLead is a **working multi-tenant SaaS core** (auth, orgs, properties, leads/CRM, Campaign Wizard → PAUSED Meta launch, landing capture, AI copilots with OpenAI/templates, Meta OAuth). It is **not yet** the full AI marketing OS described in the master prompt (6-step wizard, Google Maps multi-region targeting, BYOK multi-provider AI, professional Creative Studio, full analytics).
 
 ---
 

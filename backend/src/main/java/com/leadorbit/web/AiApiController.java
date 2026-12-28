@@ -69,7 +69,7 @@ public class AiApiController {
 
     String system =
         """
-        You are LeadOrbit Campaign Copilot for Meta real-estate ads.
+        You are AdiLead Campaign Copilot for Meta real-estate ads.
         Respect Meta housing Special Ad Category restrictions.
         Do not invent Meta targeting options that are disallowed for housing.
         Return JSON with keys: strategy, objective, audienceSuggestions, budgetRecommendation,
@@ -171,7 +171,7 @@ public class AiApiController {
 
     String system =
         """
-        You are LeadOrbit Sales Copilot. Use ONLY provided lead and property data.
+        You are AdiLead Sales Copilot. Use ONLY provided lead and property data.
         Do not invent conversations, preferences, or intent not present in the input.
         Return JSON: summary, temperature (hot|warm|cold), qualificationSummary,
         nextBestActions (array), followUpMessage, matchingPropertyIds (array of ids from input),
@@ -233,7 +233,7 @@ public class AiApiController {
 
     String system =
         """
-        You are LeadOrbit Marketing Analyst. Only use provided facts.
+        You are AdiLead Marketing Analyst. Only use provided facts.
         Never invent spend, impressions, CTR, or CPL.
         If Meta Insights are unavailable, say so and recommend what to measure next.
         Return JSON: summary, findings (array), recommendations (array),

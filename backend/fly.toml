@@ -1,4 +1,4 @@
-# Fly.io free/hobby deploy for LeadOrbit
+# Fly.io free/hobby deploy for AdiLead
 # https://fly.io — fly launch / fly deploy
 app = "leadorbit"
 primary_region = "nrt"

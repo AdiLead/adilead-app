@@ -36,7 +36,7 @@ function ago(iso: string): string {
 
 /**
  * Comments on the org's Facebook ads with a suggested reply each. Replies post as the Page when
- * LeadOrbit has permission; otherwise the dealer copies the reply and answers on Facebook.
+ * AdiLead has permission; otherwise the dealer copies the reply and answers on Facebook.
  */
 export function CommentsInbox({
   orgId,
@@ -59,7 +59,7 @@ export function CommentsInbox({
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [sending, setSending] = useState("");
   const [sent, setSent] = useState<Record<string, true>>({});
-  /** Set once Meta says LeadOrbit can't reply: switch every row to copy + open on Facebook. */
+  /** Set once Meta says AdiLead can't reply: switch every row to copy + open on Facebook. */
   const [noPermission, setNoPermission] = useState(false);
   const [copied, setCopied] = useState("");
 
@@ -154,10 +154,10 @@ export function CommentsInbox({
       ) : null}
       {noPermission ? (
         <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-          <p className="font-semibold">LeadOrbit can&apos;t post replies on your Page yet</p>
+          <p className="font-semibold">AdiLead can&apos;t post replies on your Page yet</p>
           <p className="mt-1">
             The reply is copied. Press <b>Open on Facebook</b>, paste it under the comment and send. To reply from here,
-            your LeadOrbit admin adds the <code>pages_manage_engagement</code> permission to the Meta login, then you
+            your AdiLead admin adds the <code>pages_manage_engagement</code> permission to the Meta login, then you
             reconnect Meta in <Link href={`/app/${orgId}/meta`} className="underline">Integrations</Link>.
           </p>
         </div>

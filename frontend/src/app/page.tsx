@@ -19,10 +19,10 @@ export default function MarketingHome() {
         <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
           <Link href="/" className="inline-flex items-center gap-2.5">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-electric text-xs font-bold text-white">
-              LO
+              AL
             </span>
             <span className="text-lg font-semibold tracking-tight text-graphite">
-              Lead<span className="text-electric">Orbit</span>
+              Adi<span className="text-electric">Lead</span>
             </span>
           </Link>
           <div className="flex items-center gap-2.5">
@@ -45,7 +45,7 @@ export default function MarketingHome() {
               Meta ads to pipeline revenue — with enterprise clarity.
             </h1>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-mute md:text-lg">
-              LeadOrbit helps brokerages and developers run Campaign Wizard, AI creatives, paused
+              AdiLead helps brokerages and developers run Campaign Wizard, AI creatives, paused
               Meta launches, and CRM follow-ups in one isolated organization workspace.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">

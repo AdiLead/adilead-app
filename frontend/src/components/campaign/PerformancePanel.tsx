@@ -423,7 +423,7 @@ export function PerformancePanel({
           <p className="mt-3 text-xs text-slate-mute">
             {hasFollowUp(p.funnel)
               ? "From your CRM stages. Each update is also sent to Meta, so it looks for more people like the ones who visit and buy."
-              : "Mark leads as Contacted, Site visit or Won to see what each site visit and deal really costs. LeadOrbit also tells Meta, so it finds more buyers like them."}{" "}
+              : "Mark leads as Contacted, Site visit or Won to see what each site visit and deal really costs. AdiLead also tells Meta, so it finds more buyers like them."}{" "}
             <Link href={`/app/${orgId}/crm`} className="font-semibold text-electric underline">
               Open CRM Pipeline
             </Link>
@@ -604,7 +604,7 @@ export function PerformancePanel({
                   ))}
                 </tbody>
               </table>
-              <p className="mt-1 text-xs text-slate-mute">Daily leads are Meta&apos;s count. Your lead list in LeadOrbit is the full record.</p>
+              <p className="mt-1 text-xs text-slate-mute">Daily leads are Meta&apos;s count. Your lead list in AdiLead is the full record.</p>
             </div>
           ) : null}
         </details>

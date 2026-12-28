@@ -96,7 +96,7 @@ export default function CampaignsPage() {
         timeoutMs: 60000,
       });
       setOverview(o);
-      // Deleted in Ads Manager: LeadOrbit removed them too, so reload the list.
+      // Deleted in Ads Manager: AdiLead removed them too, so reload the list.
       if (o.removed) {
         setRemovedNote(
           `${o.removed} campaign${o.removed === 1 ? " was" : "s were"} deleted in Meta Ads Manager, so ${o.removed === 1 ? "it was" : "they were"} removed here too. Leads stay in your lead list.`,
@@ -104,7 +104,7 @@ export default function CampaignsPage() {
         await load();
       }
     } catch {
-      /* the list still works from LeadOrbit's saved copy */
+      /* the list still works from AdiLead's saved copy */
     } finally {
       setOverviewLoading(false);
     }
@@ -123,7 +123,7 @@ export default function CampaignsPage() {
   // Back from deleting a campaign on its page.
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("deleted") === "1") {
-      toast("Campaign deleted from Facebook, Instagram and LeadOrbit");
+      toast("Campaign deleted from Facebook, Instagram and AdiLead");
       window.history.replaceState(null, "", window.location.pathname);
     }
   }, []);
@@ -228,7 +228,7 @@ export default function CampaignsPage() {
           ? `${n} paused. Nothing is spending on ${ok === 1 ? "it" : "them"} now.`
           : op === "resume"
             ? `${n} turned back on.`
-            : `${n} deleted from Facebook, Instagram and LeadOrbit.`,
+            : `${n} deleted from Facebook, Instagram and AdiLead.`,
       );
     }
     if (failed.length) {
@@ -239,14 +239,14 @@ export default function CampaignsPage() {
     setBusy(false);
   }
 
-  /** Deletes on Meta (Facebook and Instagram) and in LeadOrbit. Leads already received stay. */
+  /** Deletes on Meta (Facebook and Instagram) and in AdiLead. Leads already received stay. */
   async function deleteCampaign(r: Row) {
     if (!token || !r.c.metaCampaignId) return;
     setBusy(true);
     setError("");
     try {
       await api(`/api/v1/orgs/${orgId}/campaigns/${encodeURIComponent(r.c.metaCampaignId)}`, { method: "DELETE", token });
-      toast(`“${r.c.name}” deleted from Facebook, Instagram and LeadOrbit`);
+      toast(`“${r.c.name}” deleted from Facebook, Instagram and AdiLead`);
       setToDelete(null);
       await Promise.all([load(), loadOverview()]);
     } catch (e) {
@@ -493,7 +493,7 @@ export default function CampaignsPage() {
       <ConfirmDialog
         open={confirmPauseAll}
         title={`Pause all ${running.length} live ads?`}
-        body="They all stop showing within a few minutes and stop spending money. Leads you already got stay in LeadOrbit. You can turn each one back on from its card."
+        body="They all stop showing within a few minutes and stop spending money. Leads you already got stay in AdiLead. You can turn each one back on from its card."
         confirmLabel="Pause all"
         danger
         busy={busy}
@@ -528,14 +528,14 @@ export default function CampaignsPage() {
         }
         body={
           bulk === "pause"
-            ? `They stop showing within a few minutes and stop spending money. Leads stay in LeadOrbit.${
+            ? `They stop showing within a few minutes and stop spending money. Leads stay in AdiLead.${
                 bulkTargets("pause").length < selectedRows.length ? " Selected campaigns that aren't running are left as they are." : ""
               }`
             : bulk === "resume"
               ? `They start spending again, each up to its own budget.${
                   bulkTargets("resume").length < selectedRows.length ? " Only paused campaigns are turned on; the others are left as they are." : ""
                 }`
-              : "They are deleted from Facebook and Instagram (Meta Ads Manager) and from LeadOrbit. This can't be undone. Leads you already got stay in your lead list."
+              : "They are deleted from Facebook and Instagram (Meta Ads Manager) and from AdiLead. This can't be undone. Leads you already got stay in your lead list."
         }
         confirmLabel={bulk === "pause" ? "Pause" : bulk === "resume" ? "Turn on" : "Delete campaigns"}
         danger={bulk !== "resume"}
@@ -549,8 +549,8 @@ export default function CampaignsPage() {
         body={
           toDelete
             ? toDelete.demo
-              ? `“${toDelete.c.name}” is removed from LeadOrbit. Leads you already got stay in your lead list.`
-              : `“${toDelete.c.name}” is deleted from Facebook and Instagram (Meta Ads Manager) and from LeadOrbit. This can't be undone. Leads you already got stay in your lead list. To stop it for now instead, use Pause.`
+              ? `“${toDelete.c.name}” is removed from AdiLead. Leads you already got stay in your lead list.`
+              : `“${toDelete.c.name}” is deleted from Facebook and Instagram (Meta Ads Manager) and from AdiLead. This can't be undone. Leads you already got stay in your lead list. To stop it for now instead, use Pause.`
             : ""
         }
         confirmLabel="Delete campaign"

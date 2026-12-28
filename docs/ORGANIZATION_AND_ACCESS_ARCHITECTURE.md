@@ -1,8 +1,8 @@
-# LeadOrbit – Organization, Teams and Access Architecture
+# AdiLead – Organization, Teams and Access Architecture
 
 ## Purpose
 
-LeadOrbit is a multi-tenant SaaS application. One person signs in with one global LeadOrbit account and can work in one or more independent organizations. Each organization is a separate tenant with its own members, teams, roles, integrations, campaigns, leads, creatives, analytics and billing context.
+AdiLead is a multi-tenant SaaS application. One person signs in with one global AdiLead account and can work in one or more independent organizations. Each organization is a separate tenant with its own members, teams, roles, integrations, campaigns, leads, creatives, analytics and billing context.
 
 This document describes the current implementation and the organization-management extension in PR #33. It deliberately reuses the existing Supabase authentication, organization membership, RBAC, team and billing foundations.
 
@@ -40,7 +40,7 @@ Authentication answers **who signed in**. Organization membership answers **whic
 
 ## 3. Roles and permissions (RBAC)
 
-LeadOrbit already has organization-scoped predefined roles, permission definitions and custom-role support. The system keeps role definitions separate from permission enforcement.
+AdiLead already has organization-scoped predefined roles, permission definitions and custom-role support. The system keeps role definitions separate from permission enforcement.
 
 Predefined role codes currently include:
 - Owner
@@ -62,7 +62,7 @@ The organization invitation extension adds a dedicated invitation record while r
 
 Invitation lifecycle:
 1. An authorized organization member chooses a role and enters one or more email addresses.
-2. LeadOrbit checks that the inviter can grant the selected role, the address is not already a member, there is no active duplicate invitation, and the plan has an available user seat.
+2. AdiLead checks that the inviter can grant the selected role, the address is not already a member, there is no active duplicate invitation, and the plan has an available user seat.
 3. A secure invitation token is issued and only its SHA-256 hash is stored in the invitation record.
 4. The link expires after seven days.
 5. The invitee signs in with the invited email or creates a new account using that email.
@@ -99,7 +99,7 @@ Organization deletion is implemented as an Owner-only soft delete with an exact 
 
 ## 7. Data ownership and isolation
 
-Organization-owned resources must be scoped to their organization. Existing LeadOrbit domain tables and service APIs use organization identifiers to scope access. Every organization-scoped request must validate membership and the required permission server-side.
+Organization-owned resources must be scoped to their organization. Existing AdiLead domain tables and service APIs use organization identifiers to scope access. Every organization-scoped request must validate membership and the required permission server-side.
 
 The new invitation table has RLS enabled and forced. Invite tokens are hashed at rest. The new profile and team-manager migrations extend existing tables instead of creating duplicate organization, member, role or team systems.
 

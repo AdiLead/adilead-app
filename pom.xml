@@ -4,11 +4,11 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>com.leadorbit</groupId>
-  <artifactId>leadorbit-parent</artifactId>
+  <groupId>com.adilead</groupId>
+  <artifactId>adilead-parent</artifactId>
   <version>0.1.0-SNAPSHOT</version>
   <packaging>pom</packaging>
-  <name>LeadOrbit Parent</name>
+  <name>AdiLead Parent</name>
   <description>
     Aggregator only. The Spring Boot application lives in backend/.
     Run: cd backend &amp;&amp; mvn test

@@ -189,7 +189,7 @@ export default function AiProvidersSettingsPage() {
           <p className="mt-1 text-ink-mute">
             Code: <code>{status.code}</code>
             {status.managedAiEnabled
-              ? " · LeadOrbit-managed AI entitlement is enabled"
+              ? " · AdiLead-managed AI entitlement is enabled"
               : status.platformKeyPresentButDisabled
                 ? " · Platform OPENAI_API_KEY is present but not used (managed AI off)"
                 : ""}

@@ -9,7 +9,7 @@
 
 | Item | Status |
 |------|--------|
-| LeadOrbit OAuth code path (state, token exchange, asset ownership, encryption) | **PASS** (lab + code audit) |
+| AdiLead OAuth code path (state, token exchange, asset ownership, encryption) | **PASS** (lab + code audit) |
 | Compliance callbacks (deauthorize + data deletion) | **PASS** (deployed + probed) |
 | Privacy policy URL | **PASS** |
 | Unauthenticated Meta Connect rejection | **PASS** (code + tests; needs redeploy) |
@@ -28,12 +28,12 @@ Screenshot / dialog text:
 
 > Facebook Login is currently unavailable for this app as we are updating additional details for this app.
 
-This appears on **Meta’s** `facebook.com/.../dialog/oauth` page **before** any redirect to LeadOrbit. It is **not** caused by:
+This appears on **Meta’s** `facebook.com/.../dialog/oauth` page **before** any redirect to AdiLead. It is **not** caused by:
 
 - Missing deauthorize / data-deletion callbacks (those are live)
 - Missing privacy policy (live at `/privacy`)
 - Customer Facebook User ID handling (resolved only *after* authorization)
-- LeadOrbit JWT / state bugs (dialog never reaches our callback)
+- AdiLead JWT / state bugs (dialog never reaches our callback)
 
 ### Exact Meta Dashboard actions (manual)
 
@@ -46,7 +46,7 @@ This appears on **Meta’s** `facebook.com/.../dialog/oauth` page **before** any
 5. Complete **Business Verification** if Meta requires it for new Advanced Access requests.
 6. Confirm Facebook Login for Business configuration **LeadOrbitUserAds** (`29725140923748718`):
    - Token type compatible with **user** access (name suggests User token).
-   - Permissions include the Marketing / Pages / leads set LeadOrbit uses (see below).
+   - Permissions include the Marketing / Pages / leads set AdiLead uses (see below).
 7. **Valid OAuth Redirect URIs** must include exactly:  
    `https://leadorbit-tsaf.onrender.com/api/v1/meta/oauth/callback`
 8. Callbacks:  
@@ -82,7 +82,7 @@ https://www.facebook.com/v21.0/dialog/oauth
 
 ## 3. Customer authorization journey
 
-1. Customer registers / signs in to LeadOrbit (JWT).
+1. Customer registers / signs in to AdiLead (JWT).
 2. Opens **Integrations → Meta Ads** (`/app/{orgId}/meta`).
 3. Clicks **Connect Meta Account** → `POST /api/v1/orgs/{orgId}/meta/oauth/start` (JWT + owner/admin).
 4. Backend creates pending OAuth (`nonce` bound to org + user, 15m TTL, one-time).
@@ -91,7 +91,7 @@ https://www.facebook.com/v21.0/dialog/oauth
 7. Backend: validate pending → exchange code → long-lived token → attach to pending → redirect to frontend `?step=pick&nonce=…`.
 8. Customer selects Business / Ad Account / Page / Pixel / Instant Form.
 9. `POST .../oauth/complete`: ownership checks + Graph `/me?fields=id,name` → store encrypted token + **customer** `meta_user_id` / `meta_user_name` on the org.
-10. Campaigns created via LeadOrbit are **PAUSED** until explicitly launched; spend bills the **customer Ad Account**.
+10. Campaigns created via AdiLead are **PAUSED** until explicitly launched; spend bills the **customer Ad Account**.
 
 ---
 

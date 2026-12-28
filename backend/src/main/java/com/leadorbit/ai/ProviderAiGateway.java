@@ -147,7 +147,7 @@ public class ProviderAiGateway {
             .header("Authorization", "Bearer " + apiKey)
             .header("Content-Type", "application/json");
     if ("openrouter".equals(imageCfg.provider())) {
-      builder.header("HTTP-Referer", "https://leadorbit.app").header("X-Title", "LeadOrbit");
+      builder.header("HTTP-Referer", "https://leadorbit.app").header("X-Title", "AdiLead");
     }
     HttpResponse<String> response =
         HttpClient.newHttpClient()
@@ -241,7 +241,7 @@ public class ProviderAiGateway {
             .header("Authorization", "Bearer " + apiKey)
             .header("Content-Type", "application/json");
     if ("openrouter".equals(cfg.provider())) {
-      builder.header("HTTP-Referer", "https://leadorbit.app").header("X-Title", "LeadOrbit");
+      builder.header("HTTP-Referer", "https://leadorbit.app").header("X-Title", "AdiLead");
     }
     HttpResponse<String> response =
         HttpClient.newHttpClient()
@@ -394,7 +394,7 @@ public class ProviderAiGateway {
             .header("Authorization", "Bearer " + apiKey)
             .header("Content-Type", "application/json");
     if (openRouter) {
-      builder.header("HTTP-Referer", "https://leadorbit.app").header("X-Title", "LeadOrbit");
+      builder.header("HTTP-Referer", "https://leadorbit.app").header("X-Title", "AdiLead");
     }
     HttpResponse<String> response =
         HttpClient.newHttpClient()

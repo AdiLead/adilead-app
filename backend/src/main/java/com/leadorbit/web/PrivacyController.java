@@ -18,7 +18,7 @@ public class PrivacyController {
       <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>Privacy Policy — LeadOrbit</title>
+        <title>Privacy Policy — AdiLead</title>
         <style>
           body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#111}
           h1,h2{letter-spacing:-.02em} .muted{color:#666}
@@ -28,7 +28,7 @@ public class PrivacyController {
         <h1>Privacy Policy</h1>
         <p class="muted">Last updated: 9 November 2026</p>
         <h2>Who we are</h2>
-        <p>LeadOrbit provides an AI lead and marketing workspace for agencies and growth teams,
+        <p>AdiLead provides an AI lead and marketing workspace for agencies and growth teams,
         including optional Meta (Facebook) ads features.</p>
         <h2>Data we collect</h2>
         <ul>
@@ -41,8 +41,8 @@ public class PrivacyController {
         <p>We use data to provide Connect Meta, campaign launch, and lead capture features you request,
         to keep the service secure, and to comply with law. We do not sell personal data.</p>
         <h2>Meta / Facebook</h2>
-        <p>When you connect Meta, LeadOrbit uses Facebook Login for Business and the Marketing API
-        with permissions you approve. You can disconnect Meta in LeadOrbit settings.</p>
+        <p>When you connect Meta, AdiLead uses Facebook Login for Business and the Marketing API
+        with permissions you approve. You can disconnect Meta in AdiLead settings.</p>
         <h2>Contact</h2>
         <p>Privacy questions: <a href="mailto:mehr.rohit86@gmail.com">mehr.rohit86@gmail.com</a></p>
         <p><a href="/terms">Terms of Service</a></p>

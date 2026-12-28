@@ -1,4 +1,4 @@
-# LeadOrbit — Architecture Audit (baseline)
+# AdiLead — Architecture Audit (baseline)
 
 **Date:** 2026-12-01 · **Branch:** `main` · **Baseline tests:** 7/7 pass (`mvn test`)
 

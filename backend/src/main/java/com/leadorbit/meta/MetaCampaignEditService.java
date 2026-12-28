@@ -14,7 +14,7 @@ import java.util.Map;
 import org.springframework.stereotype.Service;
 
 /**
- * View and edit a campaign after it was published from LeadOrbit. Reads the live state from Meta
+ * View and edit a campaign after it was published from AdiLead. Reads the live state from Meta
  * (status, review result, budget, copy) and writes edits back. Ad creatives are immutable on Meta,
  * so a copy edit creates a new creative from the current one (same photo/video, Page and
  * Instagram account) and points the ad at it. Meta re-reviews the ad after such an edit.
@@ -277,7 +277,7 @@ public class MetaCampaignEditService {
   }
 
   /** Live view of one published campaign. Falls back to our saved copy if Meta can't be read. */
-  /** Status saved on a campaign LeadOrbit no longer shows (deleted here or in Ads Manager). */
+  /** Status saved on a campaign AdiLead no longer shows (deleted here or in Ads Manager). */
   public static final String DELETED = "deleted";
 
   /**
@@ -291,9 +291,9 @@ public class MetaCampaignEditService {
   }
 
   /**
-   * Deletes the campaign on Meta (its ad sets and ads go with it), then hides it in LeadOrbit.
+   * Deletes the campaign on Meta (its ad sets and ads go with it), then hides it in AdiLead.
    * Leads already received stay. If Meta says it is already gone and the ad account is still
-   * readable, it was deleted in Ads Manager: LeadOrbit just catches up.
+   * readable, it was deleted in Ads Manager: AdiLead just catches up.
    *
    * @return true when Meta deleted it now, false when it was already gone (or a demo campaign)
    */
@@ -408,7 +408,7 @@ public class MetaCampaignEditService {
       out.put("live", false);
       out.put(
           "warning",
-          "Showing the copy saved in LeadOrbit — Meta could not be read right now. "
+          "Showing the copy saved in AdiLead — Meta could not be read right now. "
               + (e.getMessage() == null ? "" : e.getMessage()));
     }
     return out;

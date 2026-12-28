@@ -356,7 +356,7 @@ export function AudienceMapEditor({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-ink-mute">
           Search places, add independent radii, or draw polygons. Meta publish uses radius locations
-          only — polygons stay in LeadOrbit unless you approve conversion on Review.
+          only — polygons stay in AdiLead unless you approve conversion on Review.
         </p>
         {saveLabel ? (
           <span
@@ -573,7 +573,7 @@ export function AudienceMapEditor({
                       <span className="block text-xs text-ink-mute">
                         {r.regionType === "radius"
                           ? `${displayRadius(r.radiusKm || DEFAULT_RADIUS_KM, r.radiusUnit || radiusUnit)} ${r.radiusUnit || radiusUnit} · Radius`
-                          : "Polygon · LeadOrbit only"}
+                          : "Polygon · AdiLead only"}
                       </span>
                     </button>
                   </li>
@@ -756,7 +756,7 @@ export function AudienceMapEditor({
                 </>
               ) : (
                 <p className="text-sm text-ink-mute">
-                  Custom polygon stored as GeoJSON in LeadOrbit. Meta requires an approved radius
+                  Custom polygon stored as GeoJSON in AdiLead. Meta requires an approved radius
                   approximation before publish.
                 </p>
               )}

@@ -334,7 +334,7 @@ function CampaignDetail() {
     }
   }, [loaded]);
 
-  /** Deletes on Meta (Facebook and Instagram) and in LeadOrbit. Leads already received stay. */
+  /** Deletes on Meta (Facebook and Instagram) and in AdiLead. Leads already received stay. */
   async function deleteCampaign() {
     if (!token) return;
     setBusy(true);
@@ -464,7 +464,7 @@ function CampaignDetail() {
       ) : null}
       {item.demo && !justPublished ? (
         <div className="rounded-xl border border-slate-line bg-electric-mist px-4 py-3 text-sm text-slate-mute">
-          Demo campaign — edits are saved in LeadOrbit only; nothing is sent to Meta.
+          Demo campaign — edits are saved in AdiLead only; nothing is sent to Meta.
         </div>
       ) : null}
 
@@ -778,7 +778,7 @@ function CampaignDetail() {
       <ConfirmDialog
         open={confirmPause}
         title="Pause this ad?"
-        body="It stops showing on Facebook and Instagram within a few minutes, and stops spending money. Leads you already got stay in LeadOrbit. You can turn it back on any time."
+        body="It stops showing on Facebook and Instagram within a few minutes, and stops spending money. Leads you already got stay in AdiLead. You can turn it back on any time."
         confirmLabel="Pause ad"
         danger
         busy={busy}
@@ -790,8 +790,8 @@ function CampaignDetail() {
         title="Delete this campaign?"
         body={
           item.demo
-            ? "It is removed from LeadOrbit. Leads you already got stay in your lead list."
-            : "It is deleted from Facebook and Instagram (Meta Ads Manager) and from LeadOrbit. This can't be undone. Leads you already got stay in your lead list. To stop it for now instead, use Pause."
+            ? "It is removed from AdiLead. Leads you already got stay in your lead list."
+            : "It is deleted from Facebook and Instagram (Meta Ads Manager) and from AdiLead. This can't be undone. Leads you already got stay in your lead list. To stop it for now instead, use Pause."
         }
         confirmLabel="Delete campaign"
         danger

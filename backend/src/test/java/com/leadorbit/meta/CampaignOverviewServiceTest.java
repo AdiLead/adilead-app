@@ -295,7 +295,7 @@ class CampaignOverviewServiceTest {
   }
 
   @Test
-  void aMetaRefusalLeavesTheCampaignInLeadOrbit() throws Exception {
+  void aMetaRefusalLeavesTheCampaignInAdiLead() throws Exception {
     LeadStore leads = mock(LeadStore.class);
     MetaConnectionStore connections = mock(MetaConnectionStore.class);
     MetaGraphClient graph = mock(MetaGraphClient.class);

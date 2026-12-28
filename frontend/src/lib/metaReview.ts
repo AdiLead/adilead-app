@@ -1,6 +1,6 @@
 /**
  * Meta's ad review feedback ("Policy name: explanation") turned into plain words: what went
- * wrong, and what to do in LeadOrbit to fix it.
+ * wrong, and what to do in AdiLead to fix it.
  */
 
 /** Where the fix happens on the campaign page. */
@@ -76,7 +76,7 @@ const RULES: Rule[] = [
     re: /circumvent|cloak|account|unacceptable business/i,
     title: "Meta flagged the ad account or Page",
     plain: "This is about the account, not the ad itself.",
-    fix: "Open Meta's Account Quality page and ask for another review. LeadOrbit can't change this for you.",
+    fix: "Open Meta's Account Quality page and ask for another review. AdiLead can't change this for you.",
     area: "appeal",
   },
   {

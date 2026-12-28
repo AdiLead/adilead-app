@@ -50,7 +50,7 @@ class SupabaseIdentityLinkTest {
   }
 
   @Test
-  void newSupabaseUserGetsOneLeadOrbitProfile() {
+  void newSupabaseUserGetsOneAdiLeadProfile() {
     String email = "new-" + System.nanoTime() + "@example.com";
     String authUserId = UUID.randomUUID().toString();
     var created =

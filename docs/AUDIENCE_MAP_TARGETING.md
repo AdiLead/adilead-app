@@ -2,7 +2,7 @@
 
 **Updated:** 7 Dec 2026, 12:50 AM Asia/Calcutta
 
-LeadOrbit’s Campaign Wizard **Audience & location** step is a three-panel workspace:
+AdiLead’s Campaign Wizard **Audience & location** step is a three-panel workspace:
 
 | Panel | Purpose |
 |-------|---------|
@@ -35,7 +35,7 @@ LeadOrbit’s Campaign Wizard **Audience & location** step is a three-panel work
 ## Meta compatibility
 
 - Circles → Meta `custom_locations` (`latitude`, `longitude`, `radius`, `distance_unit=kilometer`).
-- Polygons stay in LeadOrbit. Publish requires explicit **approve polygon conversion** on Review; otherwise launch returns 422.
+- Polygons stay in AdiLead. Publish requires explicit **approve polygon conversion** on Review; otherwise launch returns 422.
 - Proposed radius is an enclosing centroid radius (never applied silently).
 - Housing Special Ad Category: `HOUSING`.
 - The Audience step also saves age, gender, India household-income, and detailed-targeting interests on the draft. Gender defaults to All genders, which is stored on the draft as `all`. For an India audience, publish sends the saved `age_min` and `age_max`. A range other than 18–65+ also sends `user_age_unknown: false`, which unchecks “Include people of unknown age on WhatsApp”. Selected interests are searched with Meta Targeting Search (`type=adinterest`) and sent as `flexible_spec` interests, so Meta shows the ad to people who match those interests. Housing campaigns still omit gender and income. Meta locks Housing age and detailed targeting when the audience is in the United States, Canada, or Europe (error 2909035); those campaigns keep the saved choices on the draft and do not send the custom range or interests. When Housing is off, All genders omits Meta's `genders` field, which means no gender restriction.

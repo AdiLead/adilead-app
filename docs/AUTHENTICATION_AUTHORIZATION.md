@@ -1,10 +1,10 @@
 # Authentication and authorization
 
-When `SUPABASE_URL` and `SUPABASE_ANON_KEY` are set, Supabase Auth is the identity provider for login, signup, email verification, password reset, Google sign-in, MFA, logout, session expiry, and session revocation. LeadOrbit still stores organization membership on `lo_users.id`. `lo_users.auth_user_id` links that profile to `auth.users.id`. There is no second application auth table.
+When `SUPABASE_URL` and `SUPABASE_ANON_KEY` are set, Supabase Auth is the identity provider for login, signup, email verification, password reset, Google sign-in, MFA, logout, session expiry, and session revocation. AdiLead still stores organization membership on `lo_users.id`. `lo_users.auth_user_id` links that profile to `auth.users.id`. There is no second application auth table.
 
 Existing users keep their organization because a matching email links to the existing `lo_users` row. `SUPABASE_SERVICE_ROLE_KEY` is required so the first successful password check can import the existing BCrypt hash into Supabase Auth. Deactivated accounts are not imported.
 
-When those Supabase keys are absent, local development and automated tests keep the previous LeadOrbit JWT login.
+When those Supabase keys are absent, local development and automated tests keep the previous AdiLead JWT login.
 
 ## Sign-in surfaces
 
@@ -14,7 +14,7 @@ When those Supabase keys are absent, local development and automated tests keep 
 
 When Supabase Auth is configured, the browser signs in with Supabase and sends the access token to the API. The API verifies that token with the Supabase Auth server, then maps it to the existing `lo_users` row. MFA-protected accounts must complete TOTP before the API accepts the session. A recovery code can be used on `/mfa` if the authenticator is unavailable. Logout signs out the current Supabase session. `/api/v1/auth/sessions/revoke-all` signs out every Supabase session for that user.
 
-When Supabase Auth is not configured, passwords stay on `lo_users` with BCrypt and login returns a LeadOrbit JWT. MFA then uses a short-lived challenge. Logout revokes the current `jti`.
+When Supabase Auth is not configured, passwords stay on `lo_users` with BCrypt and login returns an AdiLead JWT. MFA then uses a short-lived challenge. Logout revokes the current `jti`.
 
 Google sign-in is offered only when the Supabase Google provider is enabled, or when the legacy Google client id and secret are set and Supabase Auth is off. `/api/v1/auth/providers` reports that flag. Redirects after login are limited to same-origin relative paths.
 

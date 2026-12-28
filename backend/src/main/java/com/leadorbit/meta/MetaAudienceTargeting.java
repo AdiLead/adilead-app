@@ -9,7 +9,7 @@ import java.util.Set;
 /**
  * Wizard age, gender and income choices, and whether Meta will accept them on this campaign.
  *
- * <p>LeadOrbit real-estate launches declare {@code HOUSING}. Meta applies Housing audience
+ * <p>AdiLead real-estate launches declare {@code HOUSING}. Meta applies Housing audience
  * restrictions — fixed ages 18–65+, all genders, no demographic targeting — when the advertiser is
  * in the United States or the ads reach the United States, Canada, or Europe. Those campaigns must
  * not send a custom age; Meta rejects it with error 2909035, "Custom Age Selection Is Not

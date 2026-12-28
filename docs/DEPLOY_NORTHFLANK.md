@@ -1,4 +1,4 @@
-# Deploy LeadOrbit on Northflank (your host)
+# Deploy AdiLead on Northflank (your host)
 
 You are on **Northflank Hobby** (`rohit's workspace` / `tea-dboqkeff3r2c73c18qpg`).  
 This is the configured free-tier host for the Java app (Vercel does not run Spring Boot).
@@ -6,7 +6,7 @@ This is the configured free-tier host for the Java app (Vercel does not run Spri
 ## 1. Connect GitHub
 
 1. Northflank → **Integrations** (or Account → Git) → connect **GitHub**
-2. Allow access to **`rohitmehra86/LeadOrbit`**
+2. Allow access to **`AdiLead/adilead-app`**
 
 ## 2. Create a project
 
@@ -18,7 +18,7 @@ This is the configured free-tier host for the Java app (Vercel does not run Spri
 
 1. In the project → **Create new** → **Service** → **Combined**
 2. Name: `leadorbit-web`
-3. **Repository:** `rohitmehra86/LeadOrbit` · branch **`main`**
+3. **Repository:** `AdiLead/adilead-app` · branch **`main`**
 4. **Build:** Dockerfile · path `/Dockerfile` · context `/`
 5. **Networking:** public HTTP on port **8080** (detected from `EXPOSE 8080`)
 6. **Resources:** smallest Hobby plan (512MB+ if available)

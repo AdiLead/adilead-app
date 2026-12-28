@@ -9,6 +9,6 @@
   <rect width="1200" height="628" fill="url(#g)"/>
   <circle cx="980" cy="120" r="160" fill="rgba(255,255,255,0.08)"/>
   <circle cx="160" cy="520" r="220" fill="rgba(255,255,255,0.06)"/>
-  <text x="72" y="290" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700">LeadOrbit</text>
+  <text x="72" y="290" fill="#f7fafc" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700">AdiLead</text>
   <text x="72" y="360" fill="rgba(247,250,252,0.82)" font-family="Arial, Helvetica, sans-serif" font-size="30">Upload a real photo for a stronger ad</text>
 </svg>
