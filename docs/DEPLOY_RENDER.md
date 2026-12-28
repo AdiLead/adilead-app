@@ -9,6 +9,8 @@
 | `adilead-app` (at `leadorbit-tsaf.onrender.com`) | **repo root** `Dockerfile` | Docker | Combined Next.js UI + Spring API (Next on `$PORT`, Spring on 8081, `/api-proxy`) | `/` or `/livez` via proxy |
 | `adilead-frontend` (optional split) | `frontend/` | Node | Only if you prefer two services | `/` |
 
+There is no staging service on Render. Where other docs say to test on staging first, use a separate environment with its own Supabase project, never the production database.
+
 Blueprint: repo-root [`render.yaml`](../render.yaml) (`rootDir: .`, `dockerfilePath: ./Dockerfile`).
 
 **Render dashboard:** set **Root Directory** to blank / `.` (not `backend`). The combined image needs `frontend/` + `backend/` in the Docker context.

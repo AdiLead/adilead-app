@@ -29,7 +29,8 @@ The services were renamed in the Render Dashboard in December 2026, and `render.
 |---|---|---|---|
 | Production | `leadorbit` | `adilead-app` | `leadorbit-tsaf.onrender.com` |
 | Frontend only | `leadorbit-frontend` | `adilead-frontend` | `leadorbit-frontend.onrender.com` |
-| Staging | `leadorbit-staging` | `adilead-app-staging` | `leadorbit-staging.onrender.com` |
+
+The staging service, `adilead-app-staging` (formerly `leadorbit-staging`), was removed from `render.yaml` in December 2026. It had never deployed successfully.
 
 **Keep the names in `render.yaml` and the dashboard the same.** Render applies the file to [a service with the same name](https://render.com/docs/blueprint-spec#name). A name it does not find becomes a new service, and the old one [is not deleted](https://render.com/docs/infrastructure-as-code#deleting-resources).
 
@@ -40,6 +41,10 @@ The services were renamed in the Render Dashboard in December 2026, and `render.
 - **Variables that are not in the file:** [kept](https://render.com/docs/blueprint-spec#setting-environment-variables).
 
 If no Blueprint is connected, `render.yaml` has no effect. Do not create one from this repo with the default options: Render [leaves the existing services alone and creates copies with a suffix](https://render.com/docs/infrastructure-as-code#replicating-a-blueprint).
+
+### Removing a service
+
+Remove it from `render.yaml` and sync first, then delete it in the dashboard. [Removing it from the file does not delete it](https://render.com/docs/infrastructure-as-code#deleting-resources), and a service deleted while still in the file comes back on the next sync.
 
 ### Changing `render.yaml` safely
 
