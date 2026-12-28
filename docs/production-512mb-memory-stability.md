@@ -33,7 +33,7 @@ Combined Docker (Next.js + Spring Boot + optional FFmpeg) on Render Free **512 M
 | `AI_VIDEO_MAX_RAW_MB` | `12` |
 | `AI_COMPOSE_CONCURRENCY` | `1` (do **not** set to `0` until a paid dedicated worker is verified) |
 
-Blueprint `render.yaml` already encodes these for `leadorbit` / staging. If the live service has dashboard overrides, update them to match.
+Blueprint `render.yaml` already encodes these for `adilead-app` / staging. If the live service has dashboard overrides, update them to match.
 
 ## Remaining Free-tier limits
 

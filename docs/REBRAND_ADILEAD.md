@@ -11,7 +11,7 @@ The product is now AdiLead. The names below still say LeadOrbit because live use
 | `LEADORBIT_*` environment variables and `leadorbit.*` Spring settings | Already set on Render | Accept both names first, add the new values on Render, then remove the old names |
 | Java package `com.leadorbit` and `LeadOrbitApplication` | Touches every Java file and conflicts with open branches | One mechanical pull request while no other branch is open |
 | `leadorbit-tsaf.onrender.com` | Meta, Supabase and HeyGen call it | Add a custom domain, register its URLs with each service, then switch `APP_URL`, `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS` and `META_ADS_OAUTH_REDIRECT_URI` |
-| Service names in `render.yaml`, `fly.toml` and the Northflank guide | A new name can create a second service | See below |
+| Service names in `fly.toml` and the Northflank guide | A new name can create a second service | Rename on the host first, then here. The Render names have already changed: see below |
 | `leadorbit-meta-verify` default token | Meta webhook verification | Set `META_WEBHOOK_VERIFY_TOKEN` and update Meta at the same time |
 | `LeadOrbitGamingApp` and `LeadOrbitUserAds` | The real names in Meta's dashboard | Rename in Meta first, then update the docs |
 | Authenticator app label (`TotpService`) | Part of sign-in; codes do not depend on it | Change it for new enrolments. Existing entries keep the old label |
@@ -23,16 +23,29 @@ The product is now AdiLead. The names below still say LeadOrbit because live use
 
 ## Render
 
-Render matches Blueprint services by name, and removing a name from the file does not delete the old service. Changing `name: leadorbit` to `adilead-app` would therefore create a second service and leave the live one running outside the Blueprint.
+The services were renamed in the Render Dashboard in December 2026, and `render.yaml` now uses the same names. The addresses did not change.
 
-Any change to `render.yaml` can also start a sync, and a sync overwrites dashboard settings that conflict with the file. Compare the dashboard with the file before editing it.
+| Role | Old name | Name now | Address |
+|---|---|---|---|
+| Production | `leadorbit` | `adilead-app` | `leadorbit-tsaf.onrender.com` |
+| Frontend only | `leadorbit-frontend` | `adilead-frontend` | `leadorbit-frontend.onrender.com` |
+| Staging | `leadorbit-staging` | `adilead-app-staging` | `leadorbit-staging.onrender.com` |
 
-To rename the live service:
+**Keep the names in `render.yaml` and the dashboard the same.** Render applies the file to [a service with the same name](https://render.com/docs/blueprint-spec#name). A name it does not find becomes a new service, and the old one [is not deleted](https://render.com/docs/infrastructure-as-code#deleting-resources).
 
-1. In the Render Dashboard, check whether the service shows the Blueprint icon.
-2. If it does, turn **Auto Sync** off on the Blueprint's Settings page.
-3. Rename the service to `adilead-app` in its Settings page.
-4. Change the name in `render.yaml` to match, and merge it.
-5. Run a manual sync only if Render's preview shows an update to the existing service. Stop if it shows a new one.
+### What a sync changes
 
-Do not expect the `onrender.com` address to change. Use a custom domain for an AdiLead address.
+- **Settings and variables with a `value` in the file:** the file wins. A sync [overwrites conflicting dashboard changes](https://render.com/docs/infrastructure-as-code#modifying-a-resource-outside-of-its-blueprint).
+- **Variables marked `sync: false`:** [ignored when an existing Blueprint is updated](https://render.com/docs/blueprint-spec#prompting-for-secret-values), so saved secrets stay.
+- **Variables that are not in the file:** [kept](https://render.com/docs/blueprint-spec#setting-environment-variables).
+
+If no Blueprint is connected, `render.yaml` has no effect. Do not create one from this repo with the default options: Render [leaves the existing services alone and creates copies with a suffix](https://render.com/docs/infrastructure-as-code#replicating-a-blueprint).
+
+### Changing `render.yaml` safely
+
+1. In the Render Dashboard, open the Blueprint's Settings page and set **Auto Sync** to **No**.
+2. Compare the dashboard with the file, and copy any dashboard change you want to keep into the file.
+3. Merge. Each service with auto-deploy on still redeploys as usual, because that is separate from the Blueprint sync.
+4. Preview the sync with the [Render CLI](https://render.com/docs/cli-reference#blueprints-plan): `render blueprints plan <blueprint-id>`. This applies nothing.
+5. Stop if the plan creates a service or asks for secret values. When you approve a plan, any secret left blank is saved as blank.
+6. If the plan only updates the existing services in ways you expect, run `render blueprints approve <blueprint-id>`.

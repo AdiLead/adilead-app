@@ -13,7 +13,7 @@
 
 ## Remaining (documented, not fake-filled)
 
-- Deploy Next.js as Render `leadorbit-frontend` and point `NEXT_PUBLIC_API_BASE_URL` / CORS / `FRONTEND_URL`
+- Deploy Next.js as Render `adilead-frontend` and point `NEXT_PUBLIC_API_BASE_URL` / CORS / `FRONTEND_URL`
 - Set `API_AUTH_REQUIRED=true` after Next cutover
 - Meta Insights spend/CPL sync
 - Instant Form webhook ingest

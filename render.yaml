@@ -1,5 +1,6 @@
-# LeadOrbit monorepo — dual Render services
-# Backend keeps existing service name when connected to this blueprint.
+# AdiLead monorepo — Render services
+# Each name must match the service name in the Render Dashboard, or a sync creates a second service.
+# The onrender.com addresses keep their original names. See docs/REBRAND_ADILEAD.md.
 #
 # VIDEO COMPOSE HOSTING NOTE:
 # Free web plans hibernate and cannot run a separate Render Background Worker.
@@ -9,7 +10,7 @@
 # Do not uncomment a worker service on plan: free; Render will reject or mislead.
 services:
   - type: web
-    name: leadorbit
+    name: adilead-app
     runtime: docker
     plan: free
     region: singapore
@@ -116,7 +117,7 @@ services:
         sync: false
 
   - type: web
-    name: leadorbit-frontend
+    name: adilead-frontend
     runtime: node
     plan: free
     region: singapore
@@ -134,10 +135,10 @@ services:
       - key: NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
         sync: false
 
-  # Optional dedicated staging twin of leadorbit (same main branch / Docker image).
-  # Primary customer-test host after merge: existing Render service leadorbit (leadorbit-tsaf) on main.
+  # Optional dedicated staging twin of adilead-app (same main branch / Docker image).
+  # Primary customer-test host after merge: existing Render service adilead-app (leadorbit-tsaf) on main.
   - type: web
-    name: leadorbit-staging
+    name: adilead-app-staging
     runtime: docker
     plan: free
     region: singapore
@@ -226,4 +227,4 @@ services:
       - key: NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
         sync: false
 
-# After merge: leadorbit (leadorbit-tsaf.onrender.com) auto-deploys from GitHub main.
+# After merge: adilead-app (leadorbit-tsaf.onrender.com) auto-deploys from GitHub main.
