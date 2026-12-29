@@ -50,9 +50,9 @@ This appears on **Meta’s** `facebook.com/.../dialog/oauth` page **before** any
 7. **Valid OAuth Redirect URIs** must include exactly:  
    `https://leadorbit-tsaf.onrender.com/api/v1/meta/oauth/callback`
 8. Callbacks:  
-   - Deauthorize: `https://leadorbit-tsaf.onrender.com/api/v1/meta/facebook/deauthorize`  
-   - Data deletion: `https://leadorbit-tsaf.onrender.com/api/v1/meta/facebook/data-deletion`  
-   - Privacy: `https://leadorbit-tsaf.onrender.com/privacy`
+   - Deauthorize: `https://api.adilead.com/api/v1/meta/facebook/deauthorize`  
+   - Data deletion: `https://api.adilead.com/api/v1/meta/facebook/data-deletion`  
+   - Privacy: `https://adilead.com/privacy`
 
 **Quick tell:** If an Admin/Developer/Tester on the app can complete Login but a normal customer cannot → Advanced Access / Live mode is still the blocker.
 
@@ -116,11 +116,11 @@ https://www.facebook.com/v21.0/dialog/oauth
 
 | Dashboard field | URL |
 |-----------------|-----|
-| Deauthorize Callback URL | `https://leadorbit-tsaf.onrender.com/api/v1/meta/facebook/deauthorize` |
-| Data Deletion Request URL | `https://leadorbit-tsaf.onrender.com/api/v1/meta/facebook/data-deletion` |
+| Deauthorize Callback URL | `https://api.adilead.com/api/v1/meta/facebook/deauthorize` |
+| Data Deletion Request URL | `https://api.adilead.com/api/v1/meta/facebook/data-deletion` |
 
 Status page (returned in deletion JSON `url`):  
-`https://leadorbit-tsaf.onrender.com/api/v1/meta/facebook/data-deletion/status/{confirmation_code}`
+`https://api.adilead.com/api/v1/meta/facebook/data-deletion/status/{confirmation_code}`
 
 Live probes: GET → 405 (POST-only); POST bad `signed_request` → 400 `invalid_signed_request`.
 

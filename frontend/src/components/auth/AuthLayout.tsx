@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { PRIVACY_URL } from "@/lib/compliance";
 
 export function AuthLayout({
   title,
@@ -46,9 +47,9 @@ export function AuthLayout({
       <footer className="mt-10 flex items-center justify-center gap-4 text-xs text-slate-mute">
         <span>© {new Date().getFullYear()} AdiLead</span>
         <span aria-hidden>·</span>
-        <Link href="/privacy" className="transition hover:text-graphite">
+        <a href={PRIVACY_URL} className="transition hover:text-graphite">
           Privacy
-        </Link>
+        </a>
         <span aria-hidden>·</span>
         <Link href="/terms" className="transition hover:text-graphite">
           Terms

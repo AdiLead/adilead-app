@@ -42,9 +42,10 @@ public class PrivacyController {
         to keep the service secure, and to comply with law. We do not sell personal data.</p>
         <h2>Meta / Facebook</h2>
         <p>When you connect Meta, AdiLead uses Facebook Login for Business and the Marketing API
-        with permissions you approve. You can disconnect Meta in AdiLead settings.</p>
+        with permissions you approve. You can disconnect Meta in AdiLead settings.
+        See the <a href="https://adilead.com/data-deletion">data deletion instructions</a>.</p>
         <h2>Contact</h2>
-        <p>Privacy questions: <a href="mailto:mehr.rohit86@gmail.com">mehr.rohit86@gmail.com</a></p>
+        <p>Privacy questions: <a href="mailto:info@adilead.com">info@adilead.com</a></p>
         <p><a href="/terms">Terms of Service</a></p>
       </body>
       </html>

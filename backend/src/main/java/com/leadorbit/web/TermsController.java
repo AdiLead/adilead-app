@@ -43,9 +43,9 @@ public class TermsController {
         advertising or deceptive lead generation.</p>
         <h2>Privacy</h2>
         <p>How we handle personal data is described in our
-        <a href="/privacy">Privacy Policy</a>.</p>
+        <a href="https://adilead.com/privacy">Privacy Policy</a>.</p>
         <h2>Contact</h2>
-        <p>Questions: <a href="mailto:mehr.rohit86@gmail.com">mehr.rohit86@gmail.com</a></p>
+        <p>Questions: <a href="mailto:info@adilead.com">info@adilead.com</a></p>
       </body>
       </html>
       """;

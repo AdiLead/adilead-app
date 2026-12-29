@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
+import {
+  META_DATA_DELETION_CALLBACK_URL,
+  META_DATA_DELETION_STATUS_URL,
+  PRIVACY_EMAIL,
+  PRIVACY_URL,
+} from "@/lib/compliance";
 
 export const metadata: Metadata = {
   title: "Data deletion — AdiLead",
@@ -37,35 +43,32 @@ export default function DataDeletionPage() {
 
         <h2 className="mt-8 font-display text-xl font-semibold">Delete via Facebook</h2>
         <p className="mt-2 text-sm">
-          On Facebook → Settings → Apps and websites, remove AdiLead (it may still be
-          listed under its former name, LeadOrbit). Meta then POSTs a signed
+          On Facebook → Settings → Apps and websites, remove AdiLead. Meta then POSTs a signed
           deletion request to our callback. We disconnect Meta data for that Facebook user and return
           a confirmation code with a status URL.
         </p>
 
         <h2 className="mt-8 font-display text-xl font-semibold">Technical callback (Meta servers)</h2>
         <p className="mt-2 break-all font-mono text-xs text-ink-mute">
-          POST https://leadorbit-tsaf.onrender.com/api/v1/meta/facebook/data-deletion
+          POST {META_DATA_DELETION_CALLBACK_URL}
         </p>
         <p className="mt-2 text-sm">
           Status:{" "}
-          <code className="text-xs">
-            /api/v1/meta/facebook/data-deletion/status/&#123;confirmation_code&#125;
-          </code>
+          <code className="break-all text-xs">{META_DATA_DELETION_STATUS_URL}</code>
         </p>
 
         <h2 className="mt-8 font-display text-xl font-semibold">Contact</h2>
         <p className="mt-2 text-sm">
           Privacy questions:{" "}
-          <a className="font-semibold text-signal-dim" href="mailto:mehr.rohit86@gmail.com">
-            mehr.rohit86@gmail.com
+          <a className="font-semibold text-signal-dim" href={`mailto:${PRIVACY_EMAIL}`}>
+            {PRIVACY_EMAIL}
           </a>
         </p>
 
         <p className="mt-10 flex flex-wrap gap-4 text-sm">
-          <Link href="/privacy" className="font-semibold text-signal-dim">
+          <a href={PRIVACY_URL} className="font-semibold text-signal-dim">
             Privacy Policy
-          </Link>
+          </a>
           <Link href="/terms" className="font-semibold text-signal-dim">
             Terms of Service
           </Link>

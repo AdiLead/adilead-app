@@ -1,7 +1,7 @@
 package com.leadorbit.web;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.leadorbit.config.AppProperties;
+import com.leadorbit.config.ComplianceProperties;
 import com.leadorbit.config.MetaProperties;
 import com.leadorbit.meta.MetaSignedRequest;
 import com.leadorbit.store.MetaConnectionStore;
@@ -26,25 +26,27 @@ import org.springframework.web.bind.annotation.RestController;
  *   <li>Data deletion: {@code POST /api/v1/meta/facebook/data-deletion}
  * </ul>
  *
+ * Public links use {@code API_BASE_URL}, which defaults to {@code https://api.adilead.com}.
+ *
  * Does not change the OAuth callback at {@code /api/v1/meta/oauth/callback}.
  */
 @RestController
 public class MetaComplianceController {
 
   private final MetaProperties meta;
-  private final AppProperties app;
+  private final ComplianceProperties compliance;
   private final MetaConnectionStore connections;
   private final UserStore users;
   private final ObjectMapper mapper;
 
   public MetaComplianceController(
       MetaProperties meta,
-      AppProperties app,
+      ComplianceProperties compliance,
       MetaConnectionStore connections,
       UserStore users,
       ObjectMapper mapper) {
     this.meta = meta;
-    this.app = app;
+    this.compliance = compliance;
     this.connections = connections;
     this.users = users;
     this.mapper = mapper;
@@ -75,11 +77,14 @@ public class MetaComplianceController {
         for that Facebook user across AdiLead organizations.</p>
         <p>Opening this page in a browser (GET) only shows these instructions — that is expected.</p>
         <p>Callback: <code>%s/api/v1/meta/facebook/deauthorize</code></p>
-        <p><a href="%s/data-deletion">Data deletion instructions</a> ·
-           <a href="%s/privacy">Privacy Policy</a></p>
+        <p><a href="%s">Data deletion instructions</a> ·
+           <a href="%s">Privacy Policy</a></p>
         </body></html>
         """
-            .formatted(trimSlash(app.appUrl()), trimSlash(app.appUrl()), trimSlash(app.appUrl()));
+            .formatted(
+                escape(compliance.apiBaseUrl()),
+                ComplianceProperties.DATA_DELETION_URL,
+                ComplianceProperties.PRIVACY_URL);
     return ResponseEntity.ok().contentType(MediaType.TEXT_HTML).body(html);
   }
 
@@ -139,19 +144,20 @@ public class MetaComplianceController {
             <li>Click <strong>Disconnect</strong> (or Disconnect &amp; reconnect).</li>
             <li>That removes encrypted Meta tokens and linked Ad Account / Page / Pixel IDs for your organization.</li>
           </ol>
-          <p>You can also remove AdiLead (it may still be listed under its former name, LeadOrbit)
-          from Facebook → Settings → Apps and websites. Facebook then calls our
+          <p>You can also remove AdiLead from Facebook → Settings → Apps and websites. Facebook then calls our
           automated deletion callback; we disconnect Meta data for that Facebook user and return a confirmation status URL.</p>
         </div>
         <h2>Automated callback (for Meta)</h2>
-        <p>Meta servers POST <code>signed_request</code> to this same path. Browsers use GET (this page). Status links look like:</p>
+        <p>Meta servers POST <code>signed_request</code> to this callback. Browsers use GET (this page).</p>
+        <p>Callback: <code>%s/api/v1/meta/facebook/data-deletion</code></p>
+        <p>Status links look like:</p>
         <p><code>%s/api/v1/meta/facebook/data-deletion/status/{confirmation_code}</code></p>
         <h2>Contact</h2>
-        <p>Privacy: <a href="mailto:mehr.rohit86@gmail.com">mehr.rohit86@gmail.com</a> ·
-           <a href="%s/privacy">Privacy Policy</a> · <a href="%s/data-deletion">Instructions (site)</a></p>
+        %s
         </body></html>
         """
-            .formatted(trimSlash(app.appUrl()), trimSlash(app.appUrl()), trimSlash(app.appUrl()));
+            .formatted(
+                escape(compliance.apiBaseUrl()), escape(compliance.apiBaseUrl()), contactHtml());
     return ResponseEntity.ok().contentType(MediaType.TEXT_HTML).body(html);
   }
 
@@ -184,7 +190,7 @@ public class MetaComplianceController {
             + removed);
 
     String statusUrl =
-        trimSlash(app.appUrl())
+        compliance.apiBaseUrl()
             + "/api/v1/meta/facebook/data-deletion/status/"
             + req.confirmationCode();
     Map<String, Object> body = new LinkedHashMap<>();
@@ -220,21 +226,32 @@ public class MetaComplianceController {
         <p>Status: <strong>%s</strong></p>
         <p>Meta connections removed for your Facebook user across %d organization(s).</p>
         <p>%s</p>
+        %s
         </body></html>
         """
             .formatted(
                 escape(r.confirmationCode()),
                 escape(r.status()),
                 r.orgsAffected(),
-                escape(r.detail() == null ? "" : r.detail()));
+                escape(brandedDetail(r.detail())),
+                contactHtml());
     return ResponseEntity.ok().contentType(MediaType.TEXT_HTML).body(html);
   }
 
-  private static String trimSlash(String url) {
-    if (url == null || url.isBlank()) {
-      return "https://leadorbit-tsaf.onrender.com";
-    }
-    return url.endsWith("/") ? url.substring(0, url.length() - 1) : url;
+  private static String contactHtml() {
+    return """
+        <p>Privacy: <a href="mailto:%s">%s</a> ·
+           <a href="%s">Privacy Policy</a> · <a href="%s">Data deletion instructions</a></p>"""
+        .formatted(
+            ComplianceProperties.PRIVACY_EMAIL,
+            ComplianceProperties.PRIVACY_EMAIL,
+            ComplianceProperties.PRIVACY_URL,
+            ComplianceProperties.DATA_DELETION_URL);
+  }
+
+  /** Requests stored before the rebrand still carry the old product name in their detail. */
+  private static String brandedDetail(String detail) {
+    return detail == null ? "" : detail.replace("LeadOrbit", "AdiLead");
   }
 
   private static String escape(String s) {

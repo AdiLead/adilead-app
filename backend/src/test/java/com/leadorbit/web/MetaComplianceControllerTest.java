@@ -2,6 +2,7 @@ package com.leadorbit.web;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -9,10 +10,16 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.leadorbit.config.ComplianceProperties;
+import com.leadorbit.config.MetaProperties;
 import com.leadorbit.meta.MetaDemoSupport;
 import com.leadorbit.meta.MetaSignedRequest;
 import com.leadorbit.store.MetaConnectionStore;
+import com.leadorbit.store.UserStore;
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.util.Locale;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -31,6 +38,8 @@ import org.springframework.test.web.servlet.MvcResult;
 @TestPropertySource(
     properties = {
       "leadorbit.api-auth-required=true",
+      // The live APP_URL still names the old host; compliance links must not use it.
+      "leadorbit.app-url=https://leadorbit-tsaf.onrender.com",
       "leadorbit.meta.demo-mode=true",
       "leadorbit.meta.app-id=123456789012345",
       "leadorbit.meta.app-secret=compliance-test-secret",
@@ -42,6 +51,12 @@ class MetaComplianceControllerTest {
   @Autowired MockMvc mvc;
   @Autowired ObjectMapper mapper;
   @Autowired MetaConnectionStore connections;
+  @Autowired MetaProperties meta;
+  @Autowired UserStore users;
+
+  private static final String CALLBACK = "/api/v1/meta/facebook/data-deletion";
+
+  private static int ip;
 
   String token;
   String orgId;
@@ -52,6 +67,7 @@ class MetaComplianceControllerTest {
     MvcResult res =
         mvc.perform(
                 post("/api/v1/auth/register")
+                    .header("X-Forwarded-For", "10.0.0." + ++ip)
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(
                         """
@@ -123,8 +139,142 @@ class MetaComplianceControllerTest {
             .asText();
     assertEquals(code1, code2);
 
-    mvc.perform(get("/api/v1/meta/facebook/data-deletion/status/" + code1))
+    String statusUrl =
+        mapper.readTree(first.getResponse().getContentAsString()).path("url").asText();
+    assertEquals("https://api.adilead.com" + CALLBACK + "/status/" + code1, statusUrl);
+
+    String page = html(URI.create(statusUrl).getPath());
+    assertTrue(page.contains("Confirmation code: <strong>" + code1 + "</strong>"));
+    assertTrue(page.contains("Status: <strong>completed</strong>"));
+    assertTrue(page.contains("across 1 organization(s)"));
+    assertTrue(page.contains("mailto:info@adilead.com"));
+    assertTrue(page.contains("href=\"https://adilead.com/privacy\""));
+    assertTrue(page.contains("href=\"https://adilead.com/data-deletion\""));
+    assertRebranded(page);
+  }
+
+  @Test
+  void metaFormBodyCallbackRemovesOnlyThatUsersConnections() throws Exception {
+    seedConnection("fb_body_1");
+    String otherOrg = seedSecondOrgConnection("fb_body_2");
+
+    MvcResult res =
+        mvc.perform(
+                post(CALLBACK)
+                    .header("Host", "api.adilead.com")
+                    .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                    .content("signed_request=" + signedFor("fb_body_1")))
+            .andExpect(status().isOk())
+            .andReturn();
+    JsonNode body = mapper.readTree(res.getResponse().getContentAsString());
+    String code = body.path("confirmation_code").asText();
+    assertTrue(code.startsWith("del_"));
+    assertEquals("https://api.adilead.com" + CALLBACK + "/status/" + code, body.path("url").asText());
+    assertFalse(connections.hasConnection(orgId));
+    assertTrue(connections.hasConnection(otherOrg));
+
+    var stored = connections.findDeletionByCode(code).orElseThrow();
+    assertEquals("fb_body_1", stored.metaUserId());
+    assertEquals("completed", stored.status());
+    assertEquals(1, stored.orgsAffected());
+  }
+
+  @Test
+  void callbackOnOldHostStillWorksAndReturnsNewStatusUrl() throws Exception {
+    seedConnection("fb_old_host");
+    MvcResult res =
+        mvc.perform(
+                post(CALLBACK)
+                    .header("Host", "leadorbit-tsaf.onrender.com")
+                    .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                    .param("signed_request", signedFor("fb_old_host")))
+            .andExpect(status().isOk())
+            .andReturn();
+    JsonNode body = mapper.readTree(res.getResponse().getContentAsString());
+    String code = body.path("confirmation_code").asText();
+    assertEquals("https://api.adilead.com" + CALLBACK + "/status/" + code, body.path("url").asText());
+    mvc.perform(get(CALLBACK + "/status/" + code).header("Host", "leadorbit-tsaf.onrender.com"))
         .andExpect(status().isOk());
+  }
+
+  @Test
+  void dataDeletionRejectsBadSignatures() throws Exception {
+    seedConnection("fb_bad_sig");
+    String wrongSecret =
+        MetaSignedRequest.signForTest(
+            "another-secret", "{\"algorithm\":\"HMAC-SHA256\",\"user_id\":\"fb_bad_sig\"}");
+    for (String bad : new String[] {"not.valid", wrongSecret}) {
+      mvc.perform(
+              post(CALLBACK)
+                  .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                  .param("signed_request", bad))
+          .andExpect(status().isBadRequest())
+          .andExpect(jsonPath("$.error").value("invalid_signed_request"));
+    }
+    assertTrue(connections.hasConnection(orgId));
+  }
+
+  @Test
+  void unknownConfirmationCodeIsNotFound() throws Exception {
+    mvc.perform(get(CALLBACK + "/status/del_does_not_exist")).andExpect(status().isNotFound());
+  }
+
+  @Test
+  void statusStoredBeforeRebrandShowsAdiLead() throws Exception {
+    var legacy =
+        connections.createOrGetDeletionRequest(
+            "fb_legacy",
+            2,
+            "Disconnected Meta tokens/assets for Facebook user; LeadOrbit account login data retained unless separately requested.");
+    String page = html(CALLBACK + "/status/" + legacy.confirmationCode());
+    assertTrue(page.contains("AdiLead account login data retained"));
+    assertTrue(page.contains("across 2 organization(s)"));
+    assertRebranded(page);
+  }
+
+  @Test
+  void statusUrlFollowsConfiguredApiBaseUrl() {
+    var controller =
+        new MetaComplianceController(
+            meta, new ComplianceProperties("https://staging.example.com/"), connections, users, mapper);
+    Map<String, Object> body = controller.dataDeletion(signedFor("fb_custom_base")).getBody();
+    assertEquals(
+        "https://staging.example.com" + CALLBACK + "/status/" + body.get("confirmation_code"),
+        body.get("url"));
+    assertEquals("https://api.adilead.com", new ComplianceProperties(" ").apiBaseUrl());
+  }
+
+  @Test
+  void legalPagesUseOfficialPrivacyContact() throws Exception {
+    String privacy = html("/privacy");
+    assertTrue(privacy.contains("mailto:info@adilead.com"));
+    assertTrue(privacy.contains("href=\"https://adilead.com/data-deletion\""));
+    assertRebranded(privacy);
+    String terms = html("/terms");
+    assertTrue(terms.contains("mailto:info@adilead.com"));
+    assertTrue(terms.contains("href=\"https://adilead.com/privacy\""));
+    assertRebranded(terms);
+  }
+
+  private static String signedFor(String metaUserId) {
+    return MetaSignedRequest.signForTest(
+        "compliance-test-secret",
+        "{\"algorithm\":\"HMAC-SHA256\",\"user_id\":\"" + metaUserId + "\"}");
+  }
+
+  private String html(String path) throws Exception {
+    return mvc.perform(get(path).accept(MediaType.TEXT_HTML))
+        .andExpect(status().isOk())
+        .andReturn()
+        .getResponse()
+        .getContentAsString(StandardCharsets.UTF_8);
+  }
+
+  private static void assertRebranded(String page) {
+    String lower = page.toLowerCase(Locale.ROOT);
+    assertFalse(lower.contains("leadorbit"), page);
+    assertFalse(lower.contains("onrender.com"), page);
+    assertFalse(lower.contains("gmail.com"), page);
   }
 
   @Test
@@ -135,6 +285,15 @@ class MetaComplianceControllerTest {
             result ->
                 org.junit.jupiter.api.Assertions.assertTrue(
                     result.getResponse().getContentAsString().contains("Meta / Facebook data deletion")));
+    String page = html(CALLBACK);
+    assertTrue(page.contains("<code>https://api.adilead.com" + CALLBACK + "</code>"));
+    assertTrue(
+        page.contains(
+            "<code>https://api.adilead.com" + CALLBACK + "/status/{confirmation_code}</code>"));
+    assertTrue(page.contains("mailto:info@adilead.com"));
+    assertTrue(page.contains("href=\"https://adilead.com/privacy\""));
+    assertTrue(page.contains("href=\"https://adilead.com/data-deletion\""));
+    assertRebranded(page);
   }
 
   @Test
@@ -145,6 +304,11 @@ class MetaComplianceControllerTest {
             result ->
                 org.junit.jupiter.api.Assertions.assertTrue(
                     result.getResponse().getContentAsString().contains("deauthorize callback")));
+    String page = html("/api/v1/meta/facebook/deauthorize");
+    assertTrue(page.contains("https://api.adilead.com/api/v1/meta/facebook/deauthorize"));
+    assertTrue(page.contains("href=\"https://adilead.com/privacy\""));
+    assertTrue(page.contains("href=\"https://adilead.com/data-deletion\""));
+    assertRebranded(page);
   }
 
   @Test
@@ -188,6 +352,7 @@ class MetaComplianceControllerTest {
     MvcResult res =
         mvc.perform(
                 post("/api/v1/auth/register")
+                    .header("X-Forwarded-For", "10.0.0." + ++ip)
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(
                         """

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
+import { DATA_DELETION_URL, PRIVACY_EMAIL } from "@/lib/compliance";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — AdiLead",
@@ -40,17 +41,17 @@ export default function PrivacyPage() {
           When you connect Meta, AdiLead uses Facebook Login for Business and the Marketing API
           with permissions you approve. Advertising spend is billed by Meta to your own Ad Account.
           You can disconnect Meta in AdiLead settings. See{" "}
-          <Link href="/data-deletion" className="font-semibold text-signal-dim">
+          <a href={DATA_DELETION_URL} className="font-semibold text-signal-dim">
             data deletion instructions
-          </Link>{" "}
+          </a>{" "}
           for how Meta-linked tokens and asset IDs are removed.
         </p>
 
         <h2 className="mt-8 font-display text-xl font-semibold">Contact</h2>
         <p className="mt-2 text-sm">
           Privacy questions:{" "}
-          <a className="font-semibold text-signal-dim" href="mailto:mehr.rohit86@gmail.com">
-            mehr.rohit86@gmail.com
+          <a className="font-semibold text-signal-dim" href={`mailto:${PRIVACY_EMAIL}`}>
+            {PRIVACY_EMAIL}
           </a>
         </p>
 
