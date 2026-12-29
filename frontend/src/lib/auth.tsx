@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { api, ApiError } from "./api";
+import { isTransientAuthFailure } from "./authErrors";
 import { resolveWorkspacePath } from "./safeRedirect";
 import { getSupabaseBrowserClient, loadAuthProviders } from "./supabaseAuth";
 import type { AuthResponse, Membership, User } from "./types";
@@ -159,8 +160,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       }
     } catch (err) {
-      if (err instanceof ApiError && (err.status === 0 || err.status === 408)) {
-        setSessionError(err.message);
+      if (isTransientAuthFailure(err)) {
+        setSessionError(err instanceof ApiError ? err.message : "Temporarily unavailable. Try again in a moment.");
         setLoading(false);
         return;
       }
@@ -177,9 +178,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setOrgIdState(selected);
       setMfaEnrollmentRequired(Boolean(me.mfaEnrollmentRequired));
     } catch (err) {
-      clearClientState();
-      if (err instanceof ApiError && (err.status === 0 || err.status === 408)) {
-        setSessionError(err.message);
+      if (isTransientAuthFailure(err)) {
+        // Keep the saved token and cookie. A timeout is not a sign-out.
+        setSessionError(err instanceof ApiError ? err.message : "Temporarily unavailable. Try again in a moment.");
+      } else {
+        clearClientState();
       }
     } finally {
       setLoading(false);

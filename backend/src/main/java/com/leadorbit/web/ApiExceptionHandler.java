@@ -70,6 +70,10 @@ public class ApiExceptionHandler {
 
   @ExceptionHandler(Exception.class)
   public ResponseEntity<Map<String, Object>> generic(Exception ex) {
+    if (DatabaseAvailability.isTransient(ex)) {
+      return problem(
+          HttpStatus.SERVICE_UNAVAILABLE, "Service Unavailable", DatabaseAvailability.MESSAGE);
+    }
     String detail = ex.getMessage();
     if (detail != null && detail.contains("JDBC")) {
       detail =

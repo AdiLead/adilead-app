@@ -1,5 +1,6 @@
 package com.leadorbit.security;
 
+import com.leadorbit.web.DatabaseAvailability;
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -47,17 +48,38 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         }
       } catch (Exception ignored) {
         SecurityContextHolder.clearContext();
-        supabaseIdentity
-            .principalForAccessToken(token)
-            .ifPresent(
-                principal -> {
-                  var auth =
-                      new UsernamePasswordAuthenticationToken(
-                          principal, null, principal.getAuthorities());
-                  SecurityContextHolder.getContext().setAuthentication(auth);
-                });
+        try {
+          supabaseIdentity
+              .principalForAccessToken(token)
+              .ifPresent(
+                  principal -> {
+                    var auth =
+                        new UsernamePasswordAuthenticationToken(
+                            principal, null, principal.getAuthorities());
+                    SecurityContextHolder.getContext().setAuthentication(auth);
+                  });
+        } catch (RuntimeException ex) {
+          // A database timeout here used to escape the filter as a bare 500. The browser then
+          // treated the session check as signed-out. 503 keeps the saved session and asks to retry.
+          if (DatabaseAvailability.isTransient(ex)) {
+            writeUnavailable(response);
+            return;
+          }
+          throw ex;
+        }
       }
     }
     filterChain.doFilter(request, response);
+  }
+
+  private static void writeUnavailable(HttpServletResponse response) throws IOException {
+    response.setStatus(503);
+    response.setContentType("application/problem+json");
+    response
+        .getWriter()
+        .write(
+            "{\"title\":\"Service Unavailable\",\"status\":503,\"detail\":\""
+                + DatabaseAvailability.MESSAGE
+                + "\"}");
   }
 }

@@ -121,7 +121,22 @@ public class MetaWebhookController {
           Map<String, Object> payload = mapper.convertValue(value, Map.class);
           payload.put("page_id", pageId);
           String payloadJson = mapper.writeValueAsString(payload);
-          var acceptedEvent = events.acceptDelivery(leadgenId, pageId, formId, payloadJson);
+          java.util.Optional<MetaWebhookEventStore.Event> acceptedEvent;
+          try {
+            acceptedEvent = events.acceptDelivery(leadgenId, pageId, formId, payloadJson);
+          } catch (RuntimeException ex) {
+            // Do not acknowledge a lead that was not stored. 503 is retryable for Meta.
+            if (DatabaseAvailability.isTransient(ex)) {
+              log.warn(
+                  "Meta lead webhook store unavailable pageId={} leadgenId={} err={}",
+                  pageId,
+                  leadgenId,
+                  ex.getClass().getSimpleName());
+              throw new ResponseStatusException(
+                  HttpStatus.SERVICE_UNAVAILABLE, DatabaseAvailability.MESSAGE);
+            }
+            throw ex;
+          }
           if (acceptedEvent.isEmpty()) {
             duplicate++;
             log.info(

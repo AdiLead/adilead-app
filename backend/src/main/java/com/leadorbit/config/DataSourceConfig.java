@@ -31,6 +31,17 @@ public class DataSourceConfig {
   private static final Pattern SUPABASE_HOST_REF =
       Pattern.compile("^([a-z0-9]+)\\.supabase\\.co$", Pattern.CASE_INSENSITIVE);
 
+  /** HikariCP wait for a free pooled connection, in milliseconds. */
+  static final long CONNECTION_TIMEOUT_MS = 8_000;
+
+  /**
+   * pgjdbc connection parameters. {@code connectTimeout} and {@code socketTimeout} are seconds;
+   * {@code tcpKeepAlive} is a boolean. See https://jdbc.postgresql.org/documentation/use/.
+   */
+  static final String CONNECT_TIMEOUT_SECONDS = "10";
+
+  static final String SOCKET_TIMEOUT_SECONDS = "30";
+
   @Bean
   DataSource dataSource(
       @Value("${DATABASE_URL:${spring.datasource.url:}}") String rawUrl,
@@ -57,7 +68,8 @@ public class DataSourceConfig {
     // Keep one warm connection — minIdle=0 made every post-sleep login wait ~15–20s
     // for a new Supabase pooler TCP+SSL handshake, racing the browser API timeout.
     ds.setMinimumIdle(1);
-    ds.setConnectionTimeout(20_000);
+    // Fail the borrow sooner than the browser's 45s API timeout so sign-in can retry.
+    ds.setConnectionTimeout(CONNECTION_TIMEOUT_MS);
     // Don't block Spring boot if Supabase is slow/unreachable (Render free cold start).
     ds.setInitializationFailTimeout(-1);
     ds.setValidationTimeout(5_000);
@@ -205,7 +217,27 @@ public class DataSourceConfig {
       throw new IllegalStateException(
           "DATABASE_PASSWORD is empty. Set it from the target Supabase project's Database settings.");
     }
+    url = withDriverTimeouts(url);
     return new Normalized(url, user, pass);
+  }
+
+  /**
+   * Adds pgjdbc timeouts when the URL does not already set them. A stalled connect or a query that
+   * stops reading is then dropped instead of holding one of the few pooled connections.
+   */
+  static String withDriverTimeouts(String url) {
+    String out = url;
+    out = appendQueryParamIfMissing(out, "connectTimeout", CONNECT_TIMEOUT_SECONDS);
+    out = appendQueryParamIfMissing(out, "socketTimeout", SOCKET_TIMEOUT_SECONDS);
+    out = appendQueryParamIfMissing(out, "tcpKeepAlive", "true");
+    return out;
+  }
+
+  private static String appendQueryParamIfMissing(String url, String name, String value) {
+    if (url.contains(name + "=")) {
+      return url;
+    }
+    return url + (url.contains("?") ? "&" : "?") + name + "=" + value;
   }
 
   private static String hostOf(String jdbcUrl) {
