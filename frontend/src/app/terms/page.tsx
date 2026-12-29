@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
+import { PRIVACY_EMAIL, PRIVACY_URL } from "@/lib/compliance";
 
 export const metadata: Metadata = {
   title: "Terms of Service — AdiLead",
@@ -54,9 +55,9 @@ export default function TermsPage() {
         <h2 className="mt-8 font-display text-xl font-semibold">Data and privacy</h2>
         <p className="mt-2 text-sm">
           How we handle personal data is described in our{" "}
-          <Link className="font-semibold text-signal-dim" href="/privacy">
+          <a className="font-semibold text-signal-dim" href={PRIVACY_URL}>
             Privacy Policy
-          </Link>
+          </a>
           .
         </p>
 
@@ -78,15 +79,15 @@ export default function TermsPage() {
         <h2 className="mt-8 font-display text-xl font-semibold">Contact</h2>
         <p className="mt-2 text-sm">
           Questions about these terms:{" "}
-          <a className="font-semibold text-signal-dim" href="mailto:mehr.rohit86@gmail.com">
-            mehr.rohit86@gmail.com
+          <a className="font-semibold text-signal-dim" href={`mailto:${PRIVACY_EMAIL}`}>
+            {PRIVACY_EMAIL}
           </a>
         </p>
 
         <p className="mt-10 flex flex-wrap gap-4 text-sm">
-          <Link href="/privacy" className="font-semibold text-signal-dim">
+          <a href={PRIVACY_URL} className="font-semibold text-signal-dim">
             Privacy Policy
-          </Link>
+          </a>
           <Link href="/" className="font-semibold text-signal-dim">
             ← Back to AdiLead
           </Link>

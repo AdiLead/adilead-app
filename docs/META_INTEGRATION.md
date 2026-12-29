@@ -25,21 +25,23 @@ Startup fails on `supabase` / `prod` profiles if production Meta config is inval
 
 ## Exact Meta Developer Dashboard URLs (production host)
 
-Use your public Render host (example: `https://leadorbit-tsaf.onrender.com`):
+Privacy and data deletion use the AdiLead domains. The backend builds the callback and status links from `API_BASE_URL`, which defaults to `https://api.adilead.com`. OAuth and terms still use the Render host (`https://leadorbit-tsaf.onrender.com`):
 
 | Meta setting | Exact URL |
 |--------------|-----------|
 | Valid OAuth Redirect URI | `https://leadorbit-tsaf.onrender.com/api/v1/meta/oauth/callback` |
-| Deauthorize Callback URL | `https://leadorbit-tsaf.onrender.com/api/v1/meta/facebook/deauthorize` |
-| Data Deletion Request URL (POST callback) | `https://leadorbit-tsaf.onrender.com/api/v1/meta/facebook/data-deletion` |
-| Data deletion instructions URL (GET / Basic settings) | `https://leadorbit-tsaf.onrender.com/data-deletion` |
-| Privacy Policy URL | `https://leadorbit-tsaf.onrender.com/privacy` |
+| Deauthorize Callback URL | `https://api.adilead.com/api/v1/meta/facebook/deauthorize` |
+| Data Deletion Request URL (POST callback) | `https://api.adilead.com/api/v1/meta/facebook/data-deletion` |
+| Data deletion instructions URL (GET / Basic settings) | `https://adilead.com/data-deletion` |
+| Privacy Policy URL | `https://adilead.com/privacy` |
 | Terms of Service URL | `https://leadorbit-tsaf.onrender.com/terms` |
-| Data deletion status (returned by API) | `https://leadorbit-tsaf.onrender.com/api/v1/meta/facebook/data-deletion/status/{confirmation_code}` |
+| Data deletion status (returned by API) | `https://api.adilead.com/api/v1/meta/facebook/data-deletion/status/{confirmation_code}` |
 
 **Basic → User data deletion:** prefer the dropdown **Data deletion instructions URL** →
-`https://leadorbit-tsaf.onrender.com/data-deletion` (public GET page). The API path also serves GET
+`https://adilead.com/data-deletion` (public GET page). The API path also serves GET
 HTML instructions; Meta’s automated deletion still POSTs `signed_request` to the same API path.
+To use the automated callback, choose **Data deletion callback URL** and enter
+`https://api.adilead.com/api/v1/meta/facebook/data-deletion`.
 
 Do **not** change the OAuth callback path — customers return to Next `/app/{orgId}/meta?step=pick&nonce=...`.
 
@@ -58,7 +60,7 @@ Do **not** change the OAuth callback path — customers return to Next `/app/{or
 2. Add **Marketing API** + **Facebook Login for Business**.
 3. Create a Login for Business configuration; copy config ID → `META_ADS_LOGIN_CONFIG_ID`.
 4. Set the OAuth redirect + deauthorize + data deletion URLs from the table above.
-5. Privacy Policy URL: `https://leadorbit-tsaf.onrender.com/privacy` (must load without login).
+5. Privacy Policy URL: `https://adilead.com/privacy` (must load without login).
 6. Terms of Service URL: `https://leadorbit-tsaf.onrender.com/terms` (alias: `/terms-of-service`; must load without login).
 7. App Review → Permissions and Features: request **Advanced Access** for `public_profile` (required for Facebook Login for Business for users without an app role).
 8. Complete any pending **Data Use Checkup** and **Business Verification** when prompted.

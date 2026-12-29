@@ -3,6 +3,7 @@ package com.leadorbit.meta;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.leadorbit.config.AppProperties;
+import com.leadorbit.config.ComplianceProperties;
 import com.leadorbit.media.CreativeMediaService;
 import com.leadorbit.media.CreativeMediaService.MediaAsset;
 import com.leadorbit.store.LeadStore;
@@ -815,7 +816,7 @@ public class MetaLaunchService {
             formName,
             name,
             str(plan.get("formLanguage"), "English"),
-            app.appUrl() + "/privacy",
+            ComplianceProperties.PRIVACY_URL,
             str(plan.get("whatsappNumber"), null),
             landing);
     // Meta's errors pass through as-is; MetaLaunchProblem explains them (e.g. Lead Ads terms).
