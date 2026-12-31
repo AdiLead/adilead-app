@@ -627,3 +627,23 @@ CREATE TABLE IF NOT EXISTS lo_meta_cache (
   fetched_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
   PRIMARY KEY (org_id, cache_key)
 );
+
+CREATE TABLE IF NOT EXISTS lo_budget_guard (
+  org_id VARCHAR(64) PRIMARY KEY,
+  enabled BOOLEAN DEFAULT TRUE NOT NULL,
+  auto_pause BOOLEAN DEFAULT TRUE NOT NULL,
+  target_cost_per_lead DECIMAL(12, 2) DEFAULT 600 NOT NULL,
+  updated_by VARCHAR(64),
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS lo_budget_guard_events (
+  org_id VARCHAR(64) NOT NULL,
+  campaign_id VARCHAR(64) NOT NULL,
+  rule VARCHAR(32) NOT NULL,
+  action VARCHAR(32) NOT NULL,
+  spend_at DECIMAL(12, 2) NOT NULL,
+  results_at INT DEFAULT 0 NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (org_id, campaign_id, rule)
+);

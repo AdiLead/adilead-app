@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/auth";
 import { can, type AccessPayload } from "@/lib/permissions";
 import { ErrorBanner, LoadingBlock, PageHeader } from "@/components/ui";
 import { BrandKitCard } from "@/components/settings/BrandKitCard";
+import { BudgetGuardCard } from "@/components/settings/BudgetGuardCard";
 
 type OrganizationProfile = {
   id: string;
@@ -106,6 +107,9 @@ export default function SettingsPage() {
   const canDeleteOrg = access
     ? Boolean(access.owner)
     : String(settings?.role || "").toLowerCase() === "owner";
+  const canEditGuard = access
+    ? can(access, "organization.settings.manage") || can(access, "ads.pause")
+    : ["owner", "admin", "manager"].includes(String(settings?.role || "").toLowerCase());
   const canEditBrand = access
     ? can(access, "organization.settings.manage") || can(access, "ads.manage_creatives")
     : ["owner", "admin", "manager"].includes(String(settings?.role || "").toLowerCase());
@@ -163,6 +167,11 @@ export default function SettingsPage() {
                 token={token}
                 canEdit={canEditBrand}
               />
+            </div>
+          ) : null}
+          {token ? (
+            <div className="lg:col-span-2" id="money-guard">
+              <BudgetGuardCard orgId={orgId} token={token} canEdit={canEditGuard} />
             </div>
           ) : null}
           <div className="panel space-y-3 p-5 text-sm">

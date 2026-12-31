@@ -16,6 +16,7 @@ import { useAuth } from "@/lib/auth";
 import type { Campaign, DraftSummary } from "@/lib/types";
 import { visibleDrafts } from "@/lib/drafts";
 import { funnelLine, hasFollowUp, headlineCost } from "@/lib/leadFunnel";
+import { type BudgetGuard, rupees } from "@/lib/budgetGuard";
 import {
   FILTERS,
   PHASES,
@@ -57,6 +58,7 @@ export default function CampaignsPage() {
   const { orgId } = useParams<{ orgId: string }>();
   const { token } = useAuth();
   const [items, setItems] = useState<Campaign[] | null>(null);
+  const [guard, setGuard] = useState<BudgetGuard | null>(null);
   const [overview, setOverview] = useState<CampaignOverview | null>(null);
   const [overviewLoading, setOverviewLoading] = useState(false);
   const [error, setError] = useState("");
@@ -132,6 +134,11 @@ export default function CampaignsPage() {
     load().catch((e) => setError(e instanceof ApiError ? e.message : "Failed to load campaigns"));
     void loadOverview();
     void loadDrafts();
+    if (token) {
+      api<BudgetGuard>(`/api/v1/orgs/${orgId}/budget-guard`, { token })
+        .then(setGuard)
+        .catch(() => setGuard(null));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [orgId, token]);
 
@@ -306,6 +313,17 @@ export default function CampaignsPage() {
         <p className="-mt-2 mb-3 text-xs text-slate-mute">
           Numbers from Meta, updated {new Date(overview.cachedAt).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })}.
           Press Refresh for the latest.
+          {guard ? (
+            <>
+              {" "}
+              {guard.enabled
+                ? `Money guard is on: a live campaign ${guard.autoPause ? "pauses" : "warns you"} after ${rupees(guard.pauseAfterSpend)} with no lead.`
+                : "Money guard is off."}{" "}
+              <Link href={`/app/${orgId}/settings#money-guard`} className="font-semibold text-electric underline">
+                Change
+              </Link>
+            </>
+          ) : null}
         </p>
       ) : null}
       {overview?.warning ? (
