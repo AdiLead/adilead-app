@@ -16,22 +16,35 @@ public class HealthController {
   private final JdbcTemplate jdbc;
   private final Environment env;
   private final SupabaseProperties supabase;
+  private final boolean details;
 
-  public HealthController(JdbcTemplate jdbc, Environment env, SupabaseProperties supabase) {
+  /**
+   * The public health check says only whether the app and database are up. Connection details
+   * (Supabase address, database host, profiles) are shown only when HEALTH_DETAILS=true, for
+   * debugging a deploy.
+   */
+  public HealthController(
+      JdbcTemplate jdbc,
+      Environment env,
+      SupabaseProperties supabase,
+      @Value("${leadorbit.health.details:${HEALTH_DETAILS:false}}") boolean details) {
     this.jdbc = jdbc;
     this.env = env;
     this.supabase = supabase;
+    this.details = details;
   }
 
   @GetMapping("/api/v1/health")
   public Map<String, Object> health(@Value("${spring.application.name}") String name) {
     Map<String, Object> body = new LinkedHashMap<>();
     body.put("app", name);
-    body.put("profiles", String.join(",", env.getActiveProfiles()));
-    body.put("supabaseUrl", supabase.url() == null ? "" : supabase.url());
-    body.put("databaseUrlHost", hostHint(env.getProperty("DATABASE_URL", "")));
-    body.put("databaseUserSet", notBlank(env.getProperty("DATABASE_USERNAME")));
-    body.put("databasePasswordSet", notBlank(env.getProperty("DATABASE_PASSWORD")));
+    if (details) {
+      body.put("profiles", String.join(",", env.getActiveProfiles()));
+      body.put("supabaseUrl", supabase.url() == null ? "" : supabase.url());
+      body.put("databaseUrlHost", hostHint(env.getProperty("DATABASE_URL", "")));
+      body.put("databaseUserSet", notBlank(env.getProperty("DATABASE_USERNAME")));
+      body.put("databasePasswordSet", notBlank(env.getProperty("DATABASE_PASSWORD")));
+    }
     try {
       Integer one = jdbc.queryForObject("SELECT 1", Integer.class);
       body.put("status", "ok");
