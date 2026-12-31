@@ -122,11 +122,18 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
 
   if (!res.ok) {
     const obj = (data || {}) as { title?: string; detail?: string; message?: string };
+    const rawDetail = obj.detail || obj.message || res.statusText;
+    const proxyFailed =
+      res.status >= 500 &&
+      (rawDetail === "Internal Server Error" ||
+        (contentType || "").toLowerCase().includes("text/plain"));
     const detail = cloudflareChallenge
       ? "Edge protection challenged this request (HTTP " +
         res.status +
         "). Studio will retry with backoff — the generation job is not failed."
-      : obj.detail || obj.message || res.statusText;
+      : proxyFailed
+        ? "The API proxy could not reach the backend. Check API_PROXY_TARGET."
+        : rawDetail;
     throw new ApiError(
       res.status,
       cloudflareChallenge ? "Edge challenge" : obj.title || "Request failed",
