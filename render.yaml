@@ -129,8 +129,12 @@ services:
     envVars:
       - key: PORT
         value: "34127"
+      # Same-origin browser calls; Next rewrites /api-proxy to the combined API host.
       - key: NEXT_PUBLIC_API_BASE_URL
-        sync: false
+        value: /api-proxy
+      # Required at build and runtime. Without this, Next falls back to 127.0.0.1:43127.
+      - key: API_PROXY_TARGET
+        value: https://api.adilead.com
       - key: NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
         sync: false
 

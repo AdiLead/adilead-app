@@ -41,7 +41,8 @@ Render free apps sleep; the first request after idle can fail until the DB pool 
 | Variable | Purpose |
 |----------|---------|
 | `PORT` | Render sets; default script uses `34127` locally |
-| `NEXT_PUBLIC_API_BASE_URL` | Public backend URL, e.g. `https://leadorbit-backend.onrender.com` |
+| `NEXT_PUBLIC_API_BASE_URL` | `/api-proxy` so the browser stays same-origin |
+| `API_PROXY_TARGET` | Required on the split frontend. Production: `https://api.adilead.com`. Combined Docker uses `http://127.0.0.1:8081`. If this is missing on Render, Next refuses to start instead of proxying to localhost. |
 
 ### Backend
 
@@ -95,7 +96,7 @@ and registered in the Meta app. After callback, users land on `FRONTEND_URL/app/
 
 ## CORS
 
-Backend `leadorbit.cors.allowed-origins` must include the exact frontend origin (scheme + host + port).
+Backend `leadorbit.cors.allowed-origins` must include the exact frontend origin (scheme + host + port). The API always allows `FRONTEND_URL` and `https://app.adilead.com`, because the Next rewrite forwards the browser `Origin` to `https://api.adilead.com`. Keep other sites off the allowlist.
 
 ## Database migrations
 

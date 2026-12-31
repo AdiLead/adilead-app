@@ -1,11 +1,7 @@
 import type { NextConfig } from "next";
+import { resolveApiProxyTarget } from "./src/lib/apiProxyTarget";
 
-const publicApi = process.env.NEXT_PUBLIC_API_BASE_URL || "";
-const apiProxyTarget = (
-  process.env.API_PROXY_TARGET ||
-  (publicApi.startsWith("http") ? publicApi : "") ||
-  "http://127.0.0.1:43127"
-).replace(/\/$/, "");
+const apiProxyTarget = resolveApiProxyTarget();
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,

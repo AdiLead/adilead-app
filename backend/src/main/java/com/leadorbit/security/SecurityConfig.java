@@ -28,6 +28,9 @@ public class SecurityConfig {
   @Value("${leadorbit.cors.allowed-origin-patterns:https://*.vercel.app,http://127.0.0.1:*,http://localhost:*}")
   private String allowedOriginPatterns;
 
+  @Value("${leadorbit.frontend-url:http://127.0.0.1:34127}")
+  private String frontendUrl;
+
   @Value("${leadorbit.api-auth-required:false}")
   private boolean apiAuthRequired;
 
@@ -118,16 +121,10 @@ public class SecurityConfig {
   CorsConfigurationSource corsConfigurationSource() {
     CorsConfiguration config = new CorsConfiguration();
     // Use origin patterns only (Spring forbids mixing with setAllowedOrigins).
-    java.util.LinkedHashSet<String> patterns = new java.util.LinkedHashSet<>();
-    java.util.Arrays.stream(allowedOrigins.split(","))
-        .map(String::trim)
-        .filter(s -> !s.isEmpty())
-        .forEach(patterns::add);
-    java.util.Arrays.stream(allowedOriginPatterns.split(","))
-        .map(String::trim)
-        .filter(s -> !s.isEmpty())
-        .forEach(patterns::add);
-    config.setAllowedOriginPatterns(List.copyOf(patterns));
+    // Always include FRONTEND_URL and https://app.adilead.com so the split UI
+    // proxy can forward the browser Origin without a 403 Invalid CORS request.
+    config.setAllowedOriginPatterns(
+        CorsOrigins.patterns(allowedOrigins, allowedOriginPatterns, frontendUrl));
     config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
     config.setAllowedHeaders(List.of("*"));
     config.setAllowCredentials(true);
