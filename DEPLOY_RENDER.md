@@ -1,19 +1,19 @@
 # Deploy AdiLead on Render (dual service)
 
-> The Render service names below stay as they are. Changing `name` in `render.yaml` can create a second service. See [`REBRAND_ADILEAD.md`](./docs/REBRAND_ADILEAD.md).
+> Service names in `render.yaml` must match the Render Dashboard, or a sync can create a second service. Before you change that file, see [`REBRAND_ADILEAD.md`](./docs/REBRAND_ADILEAD.md).
 
 ## Services
 
 | Service | Root / Docker | Runtime | Notes | Health |
 |---------|---------------|---------|-------|--------|
-| `leadorbit` (existing `leadorbit-tsaf`) | repo-root `Dockerfile` → `backend/deploy/adilead.jar` | Docker | Keep this service; do not change Root Directory | `/livez` |
-| `leadorbit-frontend` (optional) | `frontend/` | Node | Next.js cutover UI | `/` |
+| `adilead-app` (at `leadorbit-tsaf.onrender.com`) | repo-root `Dockerfile` → `backend/deploy/adilead.jar` | Docker | Keep this service; do not change Root Directory | `/livez` |
+| `adilead-frontend` (optional) | `frontend/` | Node | Next.js cutover UI | `/` |
 
 Blueprint: repo-root [`render.yaml`](../render.yaml).
 
 ### If Launch shows “Database unreachable”
 
-1. Open Render → `leadorbit` → **Environment**.
+1. Open Render → `adilead-app` → **Environment**.
 2. Confirm:
    - `SPRING_PROFILES_ACTIVE=supabase`
    - `DATABASE_URL=jdbc:postgresql://aws-0-ap-northeast-1.pooler.supabase.com:6543/postgres?sslmode=require&prepareThreshold=0`

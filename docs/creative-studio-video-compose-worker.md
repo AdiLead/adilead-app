@@ -60,7 +60,7 @@ Render **free** does not offer `type: worker`. To isolate FFmpeg from the web pr
 |------|-------------|
 | Account / plan | Render **Starter** (or higher) for a Background Worker service |
 | Web service | Prefer **Starter+** (or equivalent non-sleeping) so API/UI does not hibernate mid-job |
-| New service | `type: worker`, same Docker image as `leadorbit`, region `singapore` |
+| New service | `type: worker`, same Docker image as `adilead-app`, region `singapore` |
 | Worker start | Run Spring only (no Next). Until a compose-only entrypoint exists, run the JAR with `SPRING_PROFILES_ACTIVE=supabase` and `AI_COMPOSE_CONCURRENCY=1` |
 | Web compose offload | Set `AI_COMPOSE_CONCURRENCY=0` on the web service so only the worker reclaim loop runs FFmpeg |
 | Shared secrets | Same `DATABASE_*`, `SUPABASE_*`, `FFMPEG_PATH`, `GEMINI_API_KEY` (worker should not call Gemini if checkpoints exist; key unused for reclaim) |
